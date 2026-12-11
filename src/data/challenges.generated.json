@@ -1,0 +1,4026 @@
+{
+  "challenges": [
+    {
+      "basePoints": 50,
+      "brief": "Write `decrypt(text, shift)`. It should shift every letter in `text` backwards by `shift` places, wrapping round the alphabet, and leave anything that isn't a letter alone. Once it works, run it on the card's ciphertext with every shift from 1 to 25 and read whichever one makes sense. Submit the last word of that message as your flag.",
+      "checkpointMeta": [
+        {
+          "id": "decrypt-tests",
+          "kind": "tests",
+          "weight": 50
+        },
+        {
+          "id": "hidden-word-flag",
+          "kind": "flag",
+          "weight": 50
+        }
+      ],
+      "estMinutes": 10,
+      "hints": [
+        "A Caesar shift just moves each letter a fixed number of places through the alphabet. Decrypting means moving each letter back the other way by the same amount.",
+        "Use `ord(ch)` to get a letter's position in the alphabet, subtract the shift, wrap round with `% 26`, then convert back with `chr()`. Work out the base code point ('A' or 'a') separately for upper and lower case, and leave anything that isn't a letter exactly as it is.",
+        "Skeleton: for each character in `text`, if `ch.isalpha()` is true, pick `base = ord('A') if ch.isupper() else ord('a')`, then append `chr((ord(ch) - base - shift) % 26 + base)`. Otherwise append `ch` unchanged. Join everything back into one string at the end."
+      ],
+      "id": "caesar-card",
+      "notes": "A Caesar cipher is a substitution cipher: every letter always maps to exactly one other letter. It is weak because there are only 25 possible shifts, so trying all of them (a brute-force search) breaks it in a fraction of a second. The same core idea, with a different key for every letter position, is behind the Vigen\u00e8re Vault challenge later in the Sorting Office.",
+      "story": "Pixel found an encrypted card sitting in the workshop printer tray. Whoever encrypted it has already forgotten which shift they used.",
+      "tier": "easy",
+      "title": "Caesar's Christmas Card",
+      "topics": [
+        "cryptography",
+        "strings",
+        "ord and chr",
+        "modulo"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Rjwwd Hmwnxyrfx",
+                    5
+                  ],
+                  "expected": "Merry Christmas",
+                  "expectedHash": "8c36c2e3020efc59a5338a1fc6415c2efbeaed5c306763dca5e93195d34e4a8f",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Uif Wbvmu jt Dpme.",
+                    1
+                  ],
+                  "expected": "The Vault is Cold.",
+                  "expectedHash": "972b2c2763485e83e5390cc1b0fe5f93e16bba11d58a0f3b3c70952d40175048",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Nijr Yvt Vczvy!",
+                    21
+                  ],
+                  "expectedHash": "2fbb95a9e420ea812b726f6c65da81cf804c25df9e0a7dbb863ebedded6df915",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "Cvkry fnlf uryyb",
+                    13
+                  ],
+                  "expectedHash": "059ce9c24f051a0ebc85f1dd24955d2f7ba2bf4dd355505bd611aac8eeab369b",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "decrypt",
+              "id": "decrypt-tests",
+              "kind": "tests",
+              "weight": 50
+            },
+            {
+              "expectedHash": "109d0b300ba297610e73dbdd1e3e36ca869f977034b99c86fc1fc84c6ac62070",
+              "id": "hidden-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 50
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Cvkry fnlf uryyb",
+                    13
+                  ],
+                  "expected": "Pixel says hello",
+                  "expectedHash": "d4b53c6bf7914363efbbb778474229e0130de96af01cc4bdf575a65c0fa5e65e",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Nijr Yvt Vczvy!",
+                    21
+                  ],
+                  "expected": "Snow Day Ahead!",
+                  "expectedHash": "1510c5ecb54d4199e1e956dcd92b27980fe6b075c6be9a2ffc9553818aee5920",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Rjwwd Hmwnxyrfx",
+                    5
+                  ],
+                  "expectedHash": "57f983d57ed7622430e257f3cdcbc229cd2cd7d762391ba67f3c849f85270400",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "Uif Wbvmu jt Dpme.",
+                    1
+                  ],
+                  "expectedHash": "10e7b656250fa7ea29f314023db5d4425dd2d7adc7e205ba97c27ee6117f352f",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "decrypt",
+              "id": "decrypt-tests",
+              "kind": "tests",
+              "weight": 50
+            },
+            {
+              "expectedHash": "b30726000c6f4364fea420333921a15f1239828b5a9f2f28678d302bbb5f0532",
+              "id": "hidden-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 50
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Rjwwd Hmwnxyrfx",
+                    5
+                  ],
+                  "expected": "Merry Christmas",
+                  "expectedHash": "8c36c2e3020efc59a5338a1fc6415c2efbeaed5c306763dca5e93195d34e4a8f",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Cvkry fnlf uryyb",
+                    13
+                  ],
+                  "expected": "Pixel says hello",
+                  "expectedHash": "fa063d048bbc3901725cacf994b6717bb2790908aa87b746b2a59f6d0b9090c9",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Nijr Yvt Vczvy!",
+                    21
+                  ],
+                  "expectedHash": "2fbb95a9e420ea812b726f6c65da81cf804c25df9e0a7dbb863ebedded6df915",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "Uif Wbvmu jt Dpme.",
+                    1
+                  ],
+                  "expectedHash": "10e7b656250fa7ea29f314023db5d4425dd2d7adc7e205ba97c27ee6117f352f",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "decrypt",
+              "id": "decrypt-tests",
+              "kind": "tests",
+              "weight": 50
+            },
+            {
+              "expectedHash": "e64348c030369a2cad9ba16a9fd6088b5c3c3746107a52dd9e5c9222a14a7bd1",
+              "id": "hidden-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 50
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 50,
+      "brief": "Write `nice_list(records)`. Each record is a tuple `(name, good, mischief)`. Return the names whose good deeds beat their mischief, sorted alphabetically. Then run it on the full ledger (`LEDGER`) and submit the count of nice names and the nicest name (the biggest gap between good and mischief), as `count:name`.",
+      "checkpointMeta": [
+        {
+          "id": "nice-list-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "ledger-summary-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 10,
+      "hints": [
+        "A record only counts if `good > mischief`. Build a list of the names that pass, then sort it.",
+        "`sorted()` on a list of strings sorts alphabetically by default. Filter first with a loop or a list comprehension, then sort the result.",
+        "Skeleton: `qualifying = [name for name, good, mischief in records if good > mischief]`, then `return sorted(qualifying)`. For the count and nicest name, reuse the same idea but track the biggest `good - mischief` gap as you go."
+      ],
+      "id": "naughty-or-nice",
+      "notes": "This is a selection-then-sort pattern: filter the records you care about, then put them in order. The same shape - filter, then sort or reduce - comes up constantly, from spreadsheet-style reports to leaderboards.",
+      "story": "The naughty list server crashed overnight and nobody trusts the ledger any more. Pixel needs a clean nice list, sorted properly, before anything else can run.",
+      "tier": "easy",
+      "title": "The Naughty-or-Nice Ledger",
+      "topics": [
+        "lists",
+        "tuples",
+        "selection",
+        "sorting"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        "Rowan",
+                        6,
+                        1
+                      ]
+                    ]
+                  ],
+                  "expected": [
+                    "Rowan"
+                  ],
+                  "expectedHash": "b7000750aa85f1b23f290fb26b95acf5613704d02c1c38f4950a2551b392d820",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Birch",
+                        9,
+                        0
+                      ],
+                      [
+                        "Cedar",
+                        2,
+                        7
+                      ],
+                      [
+                        "Fern",
+                        7,
+                        1
+                      ]
+                    ]
+                  ],
+                  "expected": [
+                    "Birch",
+                    "Fern"
+                  ],
+                  "expectedHash": "a4f8509c1dd6fb1f3367356500b2663cc9c7755a81d44c4b6572245e9d565d1a",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Hazel",
+                        5,
+                        5
+                      ],
+                      [
+                        "Juniper",
+                        4,
+                        8
+                      ],
+                      [
+                        "Laurel",
+                        10,
+                        1
+                      ],
+                      [
+                        "Maple",
+                        0,
+                        0
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "b7c15cbe568cedf65215d4714a54abf1cfc00af689ae363c0b0d85e6539d3184",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Robin",
+                        8,
+                        2
+                      ],
+                      [
+                        "Sage",
+                        1,
+                        9
+                      ],
+                      [
+                        "Wren",
+                        6,
+                        4
+                      ],
+                      [
+                        "Ash",
+                        3,
+                        3
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "6a9181fe3f9a9e115367ca6de0395ff98a9f6de29d5061fb95a7f8ac6c7c740a",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "nice_list",
+              "id": "nice-list-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "ab7ebeddc7715d5765b90bea104b8d05df7395b8203bc46c8a727472e5b98bb4",
+              "id": "ledger-summary-flag",
+              "kind": "flag",
+              "normalise": "lower",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        "Robin",
+                        8,
+                        2
+                      ],
+                      [
+                        "Sage",
+                        1,
+                        9
+                      ],
+                      [
+                        "Wren",
+                        6,
+                        4
+                      ],
+                      [
+                        "Ash",
+                        3,
+                        3
+                      ]
+                    ]
+                  ],
+                  "expected": [
+                    "Robin",
+                    "Wren"
+                  ],
+                  "expectedHash": "bbd73037fef6e8f05e4181d85e364e48bb05ba8ca348205c8d9c470244cbac95",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Birch",
+                        9,
+                        0
+                      ],
+                      [
+                        "Cedar",
+                        2,
+                        7
+                      ],
+                      [
+                        "Fern",
+                        7,
+                        1
+                      ]
+                    ]
+                  ],
+                  "expected": [
+                    "Birch",
+                    "Fern"
+                  ],
+                  "expectedHash": "a4f8509c1dd6fb1f3367356500b2663cc9c7755a81d44c4b6572245e9d565d1a",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Rowan",
+                        6,
+                        1
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "dbd3239dfbabc9c34b7200f141aa0111accbdff5a2e66b0c70eb73c0b369b631",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Hazel",
+                        5,
+                        5
+                      ],
+                      [
+                        "Juniper",
+                        4,
+                        8
+                      ],
+                      [
+                        "Laurel",
+                        10,
+                        1
+                      ],
+                      [
+                        "Maple",
+                        0,
+                        0
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "5d0bbc2518542c717b83248244dc995f57f031aa716fa0de18b4f0b4ab02fce4",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "nice_list",
+              "id": "nice-list-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "49e79b96c36df00f86d06968171cb73d9b663158a3967d58c08f8c7f9bf42842",
+              "id": "ledger-summary-flag",
+              "kind": "flag",
+              "normalise": "lower",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        "Rowan",
+                        6,
+                        1
+                      ]
+                    ]
+                  ],
+                  "expected": [
+                    "Rowan"
+                  ],
+                  "expectedHash": "b7000750aa85f1b23f290fb26b95acf5613704d02c1c38f4950a2551b392d820",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Robin",
+                        8,
+                        2
+                      ],
+                      [
+                        "Sage",
+                        1,
+                        9
+                      ],
+                      [
+                        "Wren",
+                        6,
+                        4
+                      ],
+                      [
+                        "Ash",
+                        3,
+                        3
+                      ]
+                    ]
+                  ],
+                  "expected": [
+                    "Robin",
+                    "Wren"
+                  ],
+                  "expectedHash": "729a42f048577ac038c5dfc0673ae3063f3e1a62a55e8f6a8145ea31ef030b87",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Birch",
+                        9,
+                        0
+                      ],
+                      [
+                        "Cedar",
+                        2,
+                        7
+                      ],
+                      [
+                        "Fern",
+                        7,
+                        1
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "7de87425855edd2c904083f9472f7760782b937adfbf86059a224960ab1cf9ce",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "Hazel",
+                        5,
+                        5
+                      ],
+                      [
+                        "Juniper",
+                        4,
+                        8
+                      ],
+                      [
+                        "Laurel",
+                        10,
+                        1
+                      ],
+                      [
+                        "Maple",
+                        0,
+                        0
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "5d0bbc2518542c717b83248244dc995f57f031aa716fa0de18b4f0b4ab02fce4",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "nice_list",
+              "id": "nice-list-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "a56a513f2d30e82a5add1f624b290069763ca3a5b3a2c0238b26e1bee1de825b",
+              "id": "ledger-summary-flag",
+              "kind": "flag",
+              "normalise": "lower",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 50,
+      "brief": "Write `gifts_on_day(n)`, the number of gifts received on day `n` if day 1 gives 1 gift, day 2 gives 1+2, day 3 gives 1+2+3, and so on. Then write `total_gifts(days)`, the running total across that many days. Run it on `DAYS` and submit the total.",
+      "checkpointMeta": [
+        {
+          "id": "gifts-on-day-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "total-gifts-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 8,
+      "hints": [
+        "`gifts_on_day(n)` is just the sum of the whole numbers from 1 to n. There's a loop version and a one-line formula version - either is fine.",
+        "For `gifts_on_day`, add up `1 + 2 + ... + n` with a loop and an accumulator. For `total_gifts`, call `gifts_on_day` for every day from 1 to `days` and add those up too.",
+        "Skeleton: `total = 0` then `for i in range(1, n + 1): total += i` gives `gifts_on_day(n)`. `total_gifts(days)` does the same thing one level up, calling `gifts_on_day(day)` for `day in range(1, days + 1)`."
+      ],
+      "id": "twelve-days",
+      "notes": "Both functions are accumulator loops: start a running total at zero and add to it each time round. `total_gifts` is the same pattern built on top of `gifts_on_day`, which is a common way bigger calculations get built from smaller ones.",
+      "story": "Pixel wants to know exactly how many gifts the song's pattern produces if it runs for more (or fewer) than twelve days, before the print run for the gift tags is confirmed.",
+      "tier": "easy",
+      "title": "Twelve Days, Many Gifts",
+      "topics": [
+        "loops",
+        "accumulators",
+        "simple maths"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    6
+                  ],
+                  "expected": 21,
+                  "expectedHash": "a586387c0ee56c690f83c786a56933434e2dad11279add29c23962fa1179b4b1",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    5
+                  ],
+                  "expected": 15,
+                  "expectedHash": "6161d43ddcd2155118ea765fcd7ece624663d6a3b3e12359b943a9efd90e5fd9",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "expectedHash": "862d1ca9a6e03ed72d02fcde30f26ac2eb6e9297b6c9b93172dfc2ffee0209d5",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    8
+                  ],
+                  "expectedHash": "0c692686369488064dcdfa22cc6f0718c29f9b3eac7913430985899f357d0545",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "gifts_on_day",
+              "id": "gifts-on-day-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "2494c632a7b40876dae64875060c5eb5c352b9c6fba6dd0c1ccd969973cfeaf6",
+              "id": "total-gifts-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    6
+                  ],
+                  "expected": 21,
+                  "expectedHash": "a586387c0ee56c690f83c786a56933434e2dad11279add29c23962fa1179b4b1",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "expected": 6,
+                  "expectedHash": "24506c1d97328f553e2ef77bc683daff742b57261d15fabb2b7d1d599097b1a1",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    12
+                  ],
+                  "expectedHash": "8feb7536db6891af7513903e97053c0045e5336c243f70ff8191e0e8b2078d28",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    1
+                  ],
+                  "expectedHash": "777a6de24556f9067756a4af4eb4ba7758a8bcbc30a7895c809bfbc104ff48e3",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "gifts_on_day",
+              "id": "gifts-on-day-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "3569fb01665e6a9035f87ceebf4dd1e4616f026de7ab8f3b36e3a33bc4cf35a4",
+              "id": "total-gifts-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    12
+                  ],
+                  "expected": 78,
+                  "expectedHash": "75b8c1151f8eed40b35326dbb7e0171baaef351e2098e909e6dfdae2ec9809bf",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    8
+                  ],
+                  "expected": 36,
+                  "expectedHash": "d733da5b34f446b36e7bf4205243ba14d0004db8d299228b820b242ccb4db922",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    3
+                  ],
+                  "expectedHash": "862d1ca9a6e03ed72d02fcde30f26ac2eb6e9297b6c9b93172dfc2ffee0209d5",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    7
+                  ],
+                  "expectedHash": "e2d83cecd528586aafab55aab394b48ae5ba926aa9153e7f4144b80cf29ae32a",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "gifts_on_day",
+              "id": "gifts-on-day-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "8786629ec20f0fdd617a54ca4274d01d2f967bae2c37d6e2f9608f4203259030",
+              "id": "total-gifts-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 50,
+      "brief": "Write `build_tree(height, ornament)`. Return a multi-line string: row `i` (starting at 1) has `(height - i)` leading spaces then `ornament` repeated `2*i - 1` times, for `i` from 1 up to `height`, finishing with one trunk row of `(height - 1)` spaces then a single `|`. Join the rows with `\\n`. Run it with `HEIGHT` and `ORNAMENT` and submit how many non-space characters the result contains.",
+      "checkpointMeta": [
+        {
+          "id": "build-tree-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "char-count-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 10,
+      "hints": [
+        "Each row is some leading spaces followed by the ornament character repeated an odd number of times, and the repeated count grows by two each row.",
+        "Build the tree row by row in a loop: for row `i` from 1 to `height`, the leading spaces are `' ' * (height - i)` and the ornaments are `ornament * (2 * i - 1)`. Collect the rows in a list, add the trunk row, then join with `'\\n'`.",
+        "Skeleton: `rows = []`, then `for i in range(1, height + 1): rows.append(' ' * (height - i) + ornament * (2 * i - 1))`, then `rows.append(' ' * (height - 1) + '|')`, then `return '\\n'.join(rows)`."
+      ],
+      "id": "tree-printer",
+      "notes": "This is string repetition (`*`) and concatenation inside a loop that counts up: a classic pattern for anything printed as a shape. The same idea builds progress bars, bar charts in text, and indentation in generated code.",
+      "story": "The workshop's ASCII-art Christmas tree generator (yes, really) is down, and the notice board needs one printed today.",
+      "tier": "easy",
+      "title": "Print the Tree",
+      "topics": [
+        "nested loops",
+        "string repetition",
+        "formatting"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    3,
+                    "*"
+                  ],
+                  "expected": "  *\n ***\n*****\n  |",
+                  "expectedHash": "dbf9b780d78a0e66fb6c9b06ee154f6449667a75f106078c66d5b3aafb55bda2",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    2,
+                    "#"
+                  ],
+                  "expected": " #\n###\n |",
+                  "expectedHash": "5e23ca110c6270dfe076fc83ba192ff38edb0a261ffbcc99978c5ee1c6e83ab3",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    5,
+                    "*"
+                  ],
+                  "expectedHash": "f33cb95f4934fe8b4df029c993352b71c0a76d08bf29aa8c07657b9fbc0b3414",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    3,
+                    "#"
+                  ],
+                  "expectedHash": "ef775209c550c73dc8d64bd4bc3087e676ce18446de0a67c8c3fb7f9ff7dec50",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "build_tree",
+              "id": "build-tree-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "072c0fd5fd951c9bcc2cbbb21684b43a38481178bc9d1546e50d5338261e5a53",
+              "id": "char-count-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    5,
+                    "*"
+                  ],
+                  "expected": "    *\n   ***\n  *****\n *******\n*********\n    |",
+                  "expectedHash": "10c4d050c22c6634364e54e451a56dc52d54b713fbe6819676732a603f5c3449",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    2,
+                    "#"
+                  ],
+                  "expected": " #\n###\n |",
+                  "expectedHash": "5e23ca110c6270dfe076fc83ba192ff38edb0a261ffbcc99978c5ee1c6e83ab3",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    3,
+                    "*"
+                  ],
+                  "expectedHash": "acb1991500a91d844b3b09461abd631c8fb8519b7f72a4b7374b6887ccd9b47d",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    5,
+                    "#"
+                  ],
+                  "expectedHash": "b07bad2b8ac7abe2e07d4b548c1201f1923e1d4370c73bb247cb995647b4889f",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "build_tree",
+              "id": "build-tree-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "072c0fd5fd951c9bcc2cbbb21684b43a38481178bc9d1546e50d5338261e5a53",
+              "id": "char-count-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    5,
+                    "*"
+                  ],
+                  "expected": "    *\n   ***\n  *****\n *******\n*********\n    |",
+                  "expectedHash": "10c4d050c22c6634364e54e451a56dc52d54b713fbe6819676732a603f5c3449",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    3,
+                    "#"
+                  ],
+                  "expected": "  #\n ###\n#####\n  |",
+                  "expectedHash": "2266fa23181678fa041b4ec4d2182a22d1b8007fdfa0e5c0df8ab2fd5ec0f528",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    2,
+                    "*"
+                  ],
+                  "expectedHash": "a69174a2cb5772b0c6fc48c5bb4b899680f317941795f28eaf4a607c6c90958a",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    5,
+                    "#"
+                  ],
+                  "expectedHash": "b07bad2b8ac7abe2e07d4b548c1201f1923e1d4370c73bb247cb995647b4889f",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "build_tree",
+              "id": "build-tree-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "3b32e3382148b0c900126608ea21d1d551135fceb6a6a1f3f4435d0ac8eabfed",
+              "id": "char-count-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 100,
+      "brief": "Write `find_reindeer(words)`. There are 8 reindeer names - Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen - mixed in among decoy words, every word scrambled. Return the reindeer names (lowercase) found in `words`, in the order they appear, ignoring the decoys. A word is a reindeer if its letters, sorted, match a reindeer name's letters sorted - that's what an anagram is. Then run it on `WORDS` and submit the names you find, lowercase, separated by spaces, in order.",
+      "checkpointMeta": [
+        {
+          "id": "find-reindeer-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "reindeer-order-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 15,
+      "hints": [
+        "Two words are anagrams of each other if they use exactly the same letters, just in a different order. Sorting the letters of both words turns that into a simple equality check.",
+        "Build a lookup from a reindeer name's sorted letters to its name. For each word in `words`, sort its letters and see if that matches any reindeer's sorted letters.",
+        "Skeleton: `signatures = {''.join(sorted(name.lower())): name.lower() for name in REINDEER}`. Then for each `word` in `words`, compute `key = ''.join(sorted(word.lower()))`; if `key` is in `signatures`, append `signatures[key]` to your results list."
+      ],
+      "id": "scrambled-reindeer",
+      "notes": "This is pattern matching by signature: instead of comparing two things directly, you compute something simpler from each (here, sorted letters) and compare that instead. The same trick spots duplicates, groups similar records, and - just like here - breaks simple ciphers.",
+      "story": "The harness labels got knocked off the hooks and someone's jumbled every name trying to put them back. Pixel needs to know which labels are actually reindeer.",
+      "tier": "medium",
+      "title": "Scrambled Reindeer",
+      "topics": [
+        "dictionaries",
+        "sets",
+        "sorted",
+        "pattern matching"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "koceio",
+                      "aedhsr",
+                      "rlentan",
+                      "mteoc"
+                    ]
+                  ],
+                  "expected": [
+                    "dasher",
+                    "comet"
+                  ],
+                  "expectedHash": "6a9753c3226c6f75c978f3a83ad945c02dc6cdb7d6bfdfff6ccbbe2ae9c2d8fa",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "pcdiu",
+                      "emntti",
+                      "nndore",
+                      "ivxen",
+                      "tarlnne"
+                    ]
+                  ],
+                  "expected": [
+                    "cupid",
+                    "donner",
+                    "vixen"
+                  ],
+                  "expectedHash": "aa6a5dadbd5c41b0542c207c91b7935c286dfabefe3cfc9faee6e88c213df932",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "racprne",
+                      "iokeco",
+                      "teinlbz",
+                      "acredn",
+                      "acbeno"
+                    ]
+                  ],
+                  "expectedHash": "94fd6e228a396a5fabd7ff639eab1ecc20ffaa82cc4a0d6923ede3bb402814ac",
+                  "index": 2,
+                  "visible": false
+                }
+              ],
+              "functionName": "find_reindeer",
+              "id": "find-reindeer-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "ff1b8eb5d523651db76c9f941d949314907048599010d3fb052dfaa7c81706a1",
+              "id": "reindeer-order-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "lntrnea",
+                      "radseh",
+                      "etmoc",
+                      "meittn"
+                    ]
+                  ],
+                  "expected": [
+                    "dasher",
+                    "comet"
+                  ],
+                  "expectedHash": "6a9753c3226c6f75c978f3a83ad945c02dc6cdb7d6bfdfff6ccbbe2ae9c2d8fa",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "oendnr",
+                      "cipud",
+                      "ebonca",
+                      "ivexn",
+                      "niemtt"
+                    ]
+                  ],
+                  "expected": [
+                    "donner",
+                    "cupid",
+                    "vixen"
+                  ],
+                  "expectedHash": "8a79fc1bc9cdb6703f1aef6a3839f96eed80049869e3507d9a53c0f7be8e64a4",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "linezbt",
+                      "eitmnt",
+                      "ioekoc",
+                      "cprnrae",
+                      "dnaerc"
+                    ]
+                  ],
+                  "expectedHash": "df6053ff0d7c2dc96152e28a5febd604381bb58fc966bb6887c319cac27b2eca",
+                  "index": 2,
+                  "visible": false
+                }
+              ],
+              "functionName": "find_reindeer",
+              "id": "find-reindeer-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "498119d8b86230b1a3bb77c0288bd40ba71d8defeb5b62110951d9bd64359db1",
+              "id": "reindeer-order-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "enlnatr",
+                      "desrah",
+                      "omtce",
+                      "eooick"
+                    ]
+                  ],
+                  "expected": [
+                    "dasher",
+                    "comet"
+                  ],
+                  "expectedHash": "6a9753c3226c6f75c978f3a83ad945c02dc6cdb7d6bfdfff6ccbbe2ae9c2d8fa",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "udpci",
+                      "ronend",
+                      "boenca",
+                      "exinv",
+                      "oeciok"
+                    ]
+                  ],
+                  "expected": [
+                    "cupid",
+                    "donner",
+                    "vixen"
+                  ],
+                  "expectedHash": "aa6a5dadbd5c41b0542c207c91b7935c286dfabefe3cfc9faee6e88c213df932",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "netlrna",
+                      "oanbce",
+                      "crnearp",
+                      "elbitnz",
+                      "ncdrae"
+                    ]
+                  ],
+                  "expectedHash": "94fd6e228a396a5fabd7ff639eab1ecc20ffaa82cc4a0d6923ede3bb402814ac",
+                  "index": 2,
+                  "visible": false
+                }
+              ],
+              "functionName": "find_reindeer",
+              "id": "find-reindeer-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "b5b1a2f6fea836914d742e6b162fe1d2bc38d1fe14779579435d50bfa1aa6dc4",
+              "id": "reindeer-order-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 100,
+      "brief": "Write `find_word(grid, word)`. `grid` is a list of equal-length strings. Search all eight directions (horizontally, vertically, and both diagonals, each forwards and backwards) from every cell. Return `[row, col, direction]` (a list) for where `word` starts, where `direction` is one of `N`, `S`, `E`, `W`, `NE`, `NW`, `SE`, `SW` - or `None` if it isn't there. Then run it on `GRID` with `TARGET_WORD` and submit `row,col,direction` (e.g. `3,5,SE`).",
+      "checkpointMeta": [
+        {
+          "id": "find-word-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "big-grid-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 20,
+      "hints": [
+        "Each of the 8 directions is just a pair of steps, one for row and one for column: North is (-1, 0), East is (0, 1), South-East is (1, 1), and so on for the rest.",
+        "For every starting cell and every direction, walk forward letter by letter, checking you're still inside the grid each step, and comparing each letter to the word. Stop and try the next direction as soon as a letter doesn't match.",
+        "Skeleton: `directions = {'N': (-1, 0), 'S': (1, 0), 'E': (0, 1), 'W': (0, -1), 'NE': (-1, 1), 'NW': (-1, -1), 'SE': (1, 1), 'SW': (1, -1)}`. For each `(row, col)` and each `(name, (dr, dc))` in `directions.items()`, check whether walking `len(word)` steps in that direction stays in bounds and spells `word`."
+      ],
+      "id": "snowy-wordsearch",
+      "notes": "This is a bounds-checked walk: before you look at a cell, check it's still inside the grid. Skipping that check is the single most common bug in grid problems (BFS pathfinding in the Sleigh Route challenge needs exactly the same discipline).",
+      "story": "Someone hid a word in the snowdrift display grid as a joke before the holidays and now nobody can find it to take it down.",
+      "tier": "medium",
+      "title": "Hidden in the Snow",
+      "topics": [
+        "2D lists",
+        "direction vectors",
+        "bounds checking"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "CHTAO",
+                      "KCATS",
+                      "OVXSW",
+                      "VQIHE",
+                      "FAOGN"
+                    ],
+                    "CAT"
+                  ],
+                  "expected": [
+                    1,
+                    1,
+                    "E"
+                  ],
+                  "expectedHash": "3c93c725f172197499f848499ce5941007f58ee5cd778003cde565acaf547e58",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "WEGHG",
+                      "FABGQ",
+                      "QNXQA",
+                      "DJTBO",
+                      "CASUN"
+                    ],
+                    "SUN"
+                  ],
+                  "expected": [
+                    4,
+                    2,
+                    "E"
+                  ],
+                  "expectedHash": "5848584066511f3879f2973fe0b85206494ba6b37f0f1e6a8141206084d3b884",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "ICEBO",
+                      "HGNSD",
+                      "MIBMP",
+                      "PRBDS",
+                      "GLLOI"
+                    ],
+                    "ICE"
+                  ],
+                  "expectedHash": "c9b0a2535f9cecf40b9e27c30f218f600378fc4fbac8ce33b045566d1eca7a51",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "QZXXQ",
+                      "QQYXZ",
+                      "YZXQX",
+                      "YQXZQ",
+                      "ZXQXX"
+                    ],
+                    "ZEBRA"
+                  ],
+                  "expectedHash": "885be246afd17b5ccdcdad9095b752f8fa3532234a9c50259ca761dbef45e955",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "find_word",
+              "id": "find-word-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "e5cbded8a843ae4e8a1827283e726d7b1a3aa1d29e1c1bb07eadfc26fd84773d",
+              "id": "big-grid-flag",
+              "kind": "flag",
+              "normalise": "lower",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "CATZE",
+                      "ABWAA",
+                      "SOCKZ",
+                      "OJHXX",
+                      "IQHHW"
+                    ],
+                    "CAT"
+                  ],
+                  "expected": [
+                    0,
+                    0,
+                    "E"
+                  ],
+                  "expectedHash": "f6708e2882775d30783065bad94f12bd843c9a75f66c8ddf9a2a95a2416cdbf3",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "TKBJM",
+                      "WNFJN",
+                      "TSZUO",
+                      "WRSCA",
+                      "UJRTV"
+                    ],
+                    "SUN"
+                  ],
+                  "expected": [
+                    3,
+                    2,
+                    "NE"
+                  ],
+                  "expectedHash": "17dde7e2de4fd9e42a42b0559db4ee4bda60020b102f2f1604d79e80f45a30c5",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "TCWMU",
+                      "LULJS",
+                      "EIVVG",
+                      "EOCYB",
+                      "WFAEE"
+                    ],
+                    "ICE"
+                  ],
+                  "expectedHash": "925b35e1d5881ce256acc3730258b425e41e2e69228ad8614b52b5346b7ee521",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "XYXZY",
+                      "QZXYX",
+                      "XYYXY",
+                      "YXYXQ",
+                      "YXXYY"
+                    ],
+                    "ZEBRA"
+                  ],
+                  "expectedHash": "885be246afd17b5ccdcdad9095b752f8fa3532234a9c50259ca761dbef45e955",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "find_word",
+              "id": "find-word-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "9f7829551627e35f1e1ad4771cfab2140b789400b2cc8b98cfceca0f7c053c27",
+              "id": "big-grid-flag",
+              "kind": "flag",
+              "normalise": "lower",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "MSFFK",
+                      "WPWHK",
+                      "TTSPO",
+                      "GLAJF",
+                      "UBDCE"
+                    ],
+                    "CAT"
+                  ],
+                  "expected": [
+                    4,
+                    3,
+                    "NW"
+                  ],
+                  "expectedHash": "988d3338c5162f1f18320da8e11a62d2d91e16181acc21065201296fa3b1348c",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "ISNUS",
+                      "IXGVE",
+                      "NRAWO",
+                      "DMTFQ",
+                      "AZYUW"
+                    ],
+                    "SUN"
+                  ],
+                  "expected": [
+                    0,
+                    4,
+                    "W"
+                  ],
+                  "expectedHash": "70805459eab4ddac8c0a2490785e4d61cecc60cf740baeb2fdb3d8625be0dd3c",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "TNOKN",
+                      "QMUEC",
+                      "DECAM",
+                      "RIZAP",
+                      "USHKW"
+                    ],
+                    "ICE"
+                  ],
+                  "expectedHash": "60629856952a18be7ec946daf99b1fa854364684867f24c3374e66a3c2fad47b",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "QYXYX",
+                      "XQYXZ",
+                      "ZYZQQ",
+                      "XXXZX",
+                      "ZQXXX"
+                    ],
+                    "ZEBRA"
+                  ],
+                  "expectedHash": "885be246afd17b5ccdcdad9095b752f8fa3532234a9c50259ca761dbef45e955",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "find_word",
+              "id": "find-word-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "adda509d63629fac8d0fae66d8abb1c1083a962db97876acc3a697281bacab09",
+              "id": "big-grid-flag",
+              "kind": "flag",
+              "normalise": "lower",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 100,
+      "brief": "Write `decrypt_vigenere(text, key)`. A Vigen\u00e8re cipher shifts each letter by a different amount, cycling through the letters of `key` (A=0, B=1, ... Z=25), skipping the key forward only on letters - spaces and punctuation pass through unchanged and don't consume a key letter. Keep the original case. Run it on `CIPHERTEXT` with `KEY` and submit the hidden code word.",
+      "checkpointMeta": [
+        {
+          "id": "decrypt-vigenere-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "code-word-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 20,
+      "hints": [
+        "A Vigen\u00e8re cipher is a Caesar shift where the shift amount changes letter by letter, cycling through the key. The key letter's own position in the alphabet (A=0, B=1, ...) is the shift for that position.",
+        "Keep a separate counter for 'how many letters have I shifted so far', since spaces and punctuation shouldn't move that counter on. Use `key[counter % len(key)]` to get the key letter for this position, and `% 26` to wrap the shift.",
+        "Skeleton: start `key_index = 0`. For each character: if it's a letter, work out `shift = ord(key[key_index % len(key)].lower()) - ord('a')`, decrypt it the same way as a Caesar shift, then increment `key_index`. Otherwise, leave the character unchanged."
+      ],
+      "id": "vigenere-vault",
+      "notes": "A Caesar cipher is a Vigen\u00e8re cipher with a one-letter key: every position shifts by the same amount, which is why it's so weak. A longer, less predictable key makes the pattern much harder to spot, but the underlying mechanism - shift, then move to the next key letter - never changes.",
+      "story": "The vault door's keypad takes a passphrase, but the only copy of it was encrypted with a keyword nobody remembers writing down.",
+      "tier": "medium",
+      "title": "The Vigen\u00e8re Vault",
+      "topics": [
+        "cryptography",
+        "key cycling",
+        "preserving case and punctuation"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Hmkh sttm rzl!",
+                    "PIXEL"
+                  ],
+                  "expected": "Send help now!",
+                  "expectedHash": "278015e04105f52f7097c41b5b17d6227bd8fe5e92d8a713af6183788e0e6ed8",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Lxfopv ef rnhr",
+                    "LEMON"
+                  ],
+                  "expected": "Attack at dawn",
+                  "expectedHash": "d43d3bf330f8a71d73e15adb08140ab5b28a56ebf7b49f3018631e9d21a5fd17",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Wicd qc kx lysl.",
+                    "KEY"
+                  ],
+                  "expectedHash": "c858e5e644e9651a485dcc0b0346114aaae51e07a92fd60c0c07f25fb4e3e954",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "Xsj Wwjmrm Md Wilic",
+                    "ELF"
+                  ],
+                  "expectedHash": "066606da5c6488646a2b9a69cbf5a4982d2d67ac1cd5ade657adfe2af4f7aa02",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "decrypt_vigenere",
+              "id": "decrypt-vigenere-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "3b8194866fb3af91a738ea3d7fdbf32fd3b42a040364053e2b46ee3f5776914c",
+              "id": "code-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Lxfopv ef rnhr",
+                    "LEMON"
+                  ],
+                  "expected": "Attack at dawn",
+                  "expectedHash": "2463688bb8b9769f1e71d77b060990a256b9b996db57be21e11d45023b1595d4",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Wicd qc kx lysl.",
+                    "KEY"
+                  ],
+                  "expected": "Meet me at noon.",
+                  "expectedHash": "97fde0e8c8d4039bf243437eb0e8e2f2098b106ba607afc574faae8f60742f85",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Xsj Wwjmrm Md Wilic",
+                    "ELF"
+                  ],
+                  "expectedHash": "e80e9b1172948cf08f0cda7a7e721235931e6818ee0813e223caf7bc27757ac3",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "Hmkh sttm rzl!",
+                    "PIXEL"
+                  ],
+                  "expectedHash": "e5416e13dfa267aff9b917899706eff17426a72ba94fdaa25aedb81dbb09c717",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "decrypt_vigenere",
+              "id": "decrypt-vigenere-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "65596ce4c063faec922fe4ae86bdd754ab117a7c5ac4f7e9ce35a0535c625535",
+              "id": "code-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Wicd qc kx lysl.",
+                    "KEY"
+                  ],
+                  "expected": "Meet me at noon.",
+                  "expectedHash": "9aebe0f6e45bbfb5e509d50135ca1da9961bab4db1690bbd6e456035b0995e87",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Hmkh sttm rzl!",
+                    "PIXEL"
+                  ],
+                  "expected": "Send help now!",
+                  "expectedHash": "9ffad4df08a348da910ee4d8dd25e579bfcf92daf061af9f0fcf650563d912be",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Lxfopv ef rnhr",
+                    "LEMON"
+                  ],
+                  "expectedHash": "1039b2d51fed55b7edfceb6cc78c4fb14f1477f87fa3b095fee997cdab585e1a",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "Xsj Wwjmrm Md Wilic",
+                    "ELF"
+                  ],
+                  "expectedHash": "066606da5c6488646a2b9a69cbf5a4982d2d67ac1cd5ade657adfe2af4f7aa02",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "decrypt_vigenere",
+              "id": "decrypt-vigenere-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "c460e8ea5b702cf3a92328f84059cae65b41772f66a27e4dfc57737ffe23ac4c",
+              "id": "code-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 100,
+      "brief": "Write `parse_telemetry(lines)`. Each line looks like `REGION,SPEED` (e.g. `ARCTIC,412`). Some lines are corrupted: missing a comma, a non-numeric speed, or an empty field. Skip those, but count them. Return a dict `{\"region\": ..., \"maxSpeed\": ..., \"badLines\": ...}` where `region` is whichever valid region reached the single highest speed overall, `maxSpeed` is that speed, and `badLines` is how many lines you skipped. Run it on `LOG_LINES` and submit `REGION:MAXSPEED:BADLINES`.",
+      "checkpointMeta": [
+        {
+          "id": "parse-telemetry-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "log-summary-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 20,
+      "hints": [
+        "Split each line on the comma. If that doesn't give you exactly two non-empty pieces, or the speed piece isn't a whole number, the line is corrupted - count it and move on, don't crash.",
+        "`try`/`except` around `int(speed_text)` is the cleanest way to reject a non-numeric speed without writing your own digit-checking code. Keep a running 'best so far' region and speed as you go, just like finding a maximum in a list.",
+        "Skeleton: for each `line` in `lines`, `parts = line.split(',')`; if `len(parts) != 2` or either part is empty, count it as bad and `continue`. Otherwise `try: speed = int(parts[1])` and if that raises `ValueError`, count it as bad and `continue`. Compare `speed` to your running best."
+      ],
+      "id": "sleigh-telemetry",
+      "notes": "Real-world data is messy. The pattern here - validate first, skip and count what fails, only then do the real work on what's left - is the normal shape of anything that reads data from outside your program, from log files to user-submitted forms.",
+      "story": "The sleigh's flight recorder survived the storm, but some lines of its log got corrupted on the way back.",
+      "tier": "medium",
+      "title": "Sleigh Telemetry",
+      "topics": [
+        "text parsing",
+        "split",
+        "try/except",
+        "dictionaries"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "FROSTLAND,562",
+                      ",265",
+                      "FROSTLAND,479",
+                      "ARCTIC,470",
+                      "ARCTIC,273",
+                      "GLACIER,fast",
+                      ",357"
+                    ]
+                  ],
+                  "expected": {
+                    "badLines": 3,
+                    "maxSpeed": 562,
+                    "region": "FROSTLAND"
+                  },
+                  "expectedHash": "03e8c400947c6d349d7cd885759739b606fb41eb93184b51a99eae4740a59e24",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "ARCTIC,fast",
+                      "ARCTIC,585",
+                      "AURORA,fast",
+                      "GLACIER,",
+                      "GLACIER,410",
+                      "TUNDRA,227"
+                    ]
+                  ],
+                  "expected": {
+                    "badLines": 3,
+                    "maxSpeed": 585,
+                    "region": "ARCTIC"
+                  },
+                  "expectedHash": "75879f11a9f08ad454dadd69271713b41a5d7266b7518707fe7df92b7216cdf9",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "AURORA,405",
+                      "ARCTIC,fast",
+                      "GLACIER,339",
+                      ",249",
+                      "TUNDRA,450",
+                      "ARCTIC,312",
+                      "FROSTLAND,287"
+                    ]
+                  ],
+                  "expectedHash": "f5393869971807b9b749802c5edf806228b43e88650a33920df6e4f06bf2f587",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "GLACIER,440",
+                      "TUNDRA,360",
+                      "ARCTIC,316",
+                      "GLACIER203",
+                      "FROSTLAND,527",
+                      "ARCTIC,fast",
+                      "FROSTLAND,493",
+                      "FROSTLAND,"
+                    ]
+                  ],
+                  "expectedHash": "0c541bfec07ac21a9026314c6528547a735505a5bbb9f5dca643e8e4fc90eef6",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "parse_telemetry",
+              "id": "parse-telemetry-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "6c42e45620a225df154956f6e0d523286fea7e2becef68bbadef4cc4e25b3469",
+              "id": "log-summary-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "FROSTLAND,452",
+                      "GLACIER,392",
+                      "GLACIER,306",
+                      "FROSTLAND345",
+                      "GLACIER,264",
+                      "TUNDRA288"
+                    ]
+                  ],
+                  "expected": {
+                    "badLines": 2,
+                    "maxSpeed": 452,
+                    "region": "FROSTLAND"
+                  },
+                  "expectedHash": "4ec169b17cbae3dcdf6c9ed4d913963771a9368cbdf96302a8b10d0e632e0205",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      ",218",
+                      "FROSTLAND,427",
+                      "GLACIER,348",
+                      "AURORA240",
+                      "TUNDRA,264",
+                      ",521",
+                      "FROSTLAND,280",
+                      "FROSTLAND,596"
+                    ]
+                  ],
+                  "expected": {
+                    "badLines": 3,
+                    "maxSpeed": 596,
+                    "region": "FROSTLAND"
+                  },
+                  "expectedHash": "178c3459687808c50fd22070e3fe3aa739e3df964acaa65c8383ed3cfeff4290",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "FROSTLAND,572",
+                      "FROSTLAND,439",
+                      ",482",
+                      ",237",
+                      ",336",
+                      "TUNDRA,510"
+                    ]
+                  ],
+                  "expectedHash": "d0e1a5e7e507018772b9b3757e0a67d70351737a557337714e896aca9b621130",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "GLACIER,fast",
+                      "FROSTLAND,495",
+                      "AURORA,375",
+                      "AURORA,477"
+                    ]
+                  ],
+                  "expectedHash": "28381cb676414c18f7fff8009bfd3ef70c93413edf22a20ef5608d9e754482f1",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "parse_telemetry",
+              "id": "parse-telemetry-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "700ce33499cf146d0ea0c65661b78482bbf65427fdb132949bea4b5dcba5760b",
+              "id": "log-summary-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "ARCTIC,282",
+                      "AURORA,561",
+                      "ARCTIC,fast",
+                      "AURORA,513",
+                      "ARCTIC,364",
+                      "TUNDRA,425"
+                    ]
+                  ],
+                  "expected": {
+                    "badLines": 1,
+                    "maxSpeed": 561,
+                    "region": "AURORA"
+                  },
+                  "expectedHash": "3d47885baa8f674bd3b803ab3a7b70a72791f1451d662ffa0fbfda02d5c91189",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      ",460",
+                      "GLACIER,491",
+                      "TUNDRA,408",
+                      "FROSTLAND,445",
+                      "AURORA,248",
+                      "ARCTIC,427"
+                    ]
+                  ],
+                  "expected": {
+                    "badLines": 1,
+                    "maxSpeed": 491,
+                    "region": "GLACIER"
+                  },
+                  "expectedHash": "0fe7e33375962f6bfe0e1952fe05ebe24af4c6eec4b6320ff7bac0ed1475b432",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "AURORA,355",
+                      "GLACIER,225",
+                      "GLACIER,",
+                      "TUNDRA,361",
+                      "GLACIER,235",
+                      ",505"
+                    ]
+                  ],
+                  "expectedHash": "52232316a3e6747b49a6824cd531077a6f0bba04e07f238b26fd55c9a21f97c9",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "FROSTLAND,327",
+                      "FROSTLAND,fast",
+                      "AURORA,248",
+                      "AURORA,493",
+                      "FROSTLAND442",
+                      "ARCTIC421"
+                    ]
+                  ],
+                  "expectedHash": "3fe549f73052cdba4ddf1d8aa1d89a758336fd226785ee9b8d10b93b02c8820c",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "parse_telemetry",
+              "id": "parse-telemetry-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "d36e9c9dbe4e8f26c402e13aca7ae9ff96b59edc02e668f1521e82aa6315d1bd",
+              "id": "log-summary-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 100,
+      "brief": "Write `is_valid(code)`. A valid code looks like `XMAS-1234-AB-7`: the literal text `XMAS`, a hyphen, exactly 4 digits, a hyphen, exactly 2 uppercase letters, a hyphen, and one checksum digit. The checksum is `(d1*1 + d2*2 + d3*3 + d4*4 + letterValue) % 10`, where `letterValue` is `(A-value of the first letter) + 2 * (A-value of the second letter)` and the A-value of a letter is its position from A=0. Anything that doesn't match this shape at all is invalid too. Run it on `BATCH` and submit `count:firstValidCode` for however many codes in the batch are valid and whichever valid code appears first.",
+      "checkpointMeta": [
+        {
+          "id": "is-valid-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "batch-summary-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 20,
+      "hints": [
+        "Check the shape first - the right prefix, the right number of digits, the right number of letters, all in the right places - before you even think about the checksum. A code that doesn't match the shape is invalid, full stop.",
+        "Splitting on `-` gives you four pieces. Check `len(parts) == 4`, `parts[0] == 'XMAS'`, `parts[1]` is 4 digits, `parts[2]` is 2 uppercase letters, and `parts[3]` is 1 digit, before working out the checksum. The Python regex module (`import re`) can do all of that shape-checking in one pattern if you'd rather.",
+        "Skeleton: validate the shape (by hand or with `re.match(r'^XMAS-\\d{4}-[A-Z]{2}-\\d$', code)`), and if it fails return `False` immediately. Otherwise pull out the four digits and two letters, compute `letterValue = (ord(letters[0]) - 65) + 2 * (ord(letters[1]) - 65)`, compute the expected checksum, and compare it to the last digit."
+      ],
+      "id": "gift-code-inspector",
+      "notes": "Checksums are everywhere data gets typed, scanned or copied by hand: barcodes, bank account numbers, ISBNs. The same two-step pattern applies to all of them - confirm the shape is even plausible, then recompute the check value and compare, rejecting anything that doesn't match exactly.",
+      "story": "The gift-wrapping line prints a code on every parcel, but the printer's been skipping validation checks and nobody's sure how many of today's batch are actually readable by the scanner.",
+      "tier": "medium",
+      "title": "Gift Code Inspector",
+      "topics": [
+        "pattern matching",
+        "validation",
+        "checksums"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "XMAS-2103-RE-2"
+                  ],
+                  "expected": false,
+                  "expectedHash": "40fc0967175bed49547b6cb8c0e11f7a2a3fec829b5b6fd44b304e5ab1602d39",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "XMAS-8480-DF-3"
+                  ],
+                  "expected": true,
+                  "expectedHash": "43efb278e7c3dee7491e9d9de18f9d3015b152d8821cb8023fa2640e43646df9",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "XMAS-2785-PO-3"
+                  ],
+                  "expectedHash": "493053aa185f59e230c44bbd333014545903dde80e4e959339f36fa191bb6d54",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "XMAS-883-FM-0"
+                  ],
+                  "expectedHash": "22ec122ef7f4bd18c7d4094cc6c8409881c62157bbb544c6560fe7758bc14d60",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "is_valid",
+              "id": "is-valid-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "aaf6dc15c6214d465890b90108a37a960b0b7e8a2ead5710e9cdf6e4fae662f9",
+              "id": "batch-summary-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "XMAS-6097-DG-6"
+                  ],
+                  "expected": true,
+                  "expectedHash": "9c96da6d381898748151133aae0b8a276ff1282660b42fe79b398869341fe3a1",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "XMAS-4266-GI-7"
+                  ],
+                  "expected": false,
+                  "expectedHash": "3e979e1bdb244ce030951ab9798fccf3e10366181af082eeada4cb99fb045b12",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "XMAS-9217-QS-6"
+                  ],
+                  "expectedHash": "493053aa185f59e230c44bbd333014545903dde80e4e959339f36fa191bb6d54",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "GIFT-8311-MS-9"
+                  ],
+                  "expectedHash": "22ec122ef7f4bd18c7d4094cc6c8409881c62157bbb544c6560fe7758bc14d60",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "is_valid",
+              "id": "is-valid-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "290def104cfe5a41137215068ee8587fb4f5709fe3506ca765b1895ebe2f6d3b",
+              "id": "batch-summary-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "XMAS-1076-CK-7"
+                  ],
+                  "expected": false,
+                  "expectedHash": "40fc0967175bed49547b6cb8c0e11f7a2a3fec829b5b6fd44b304e5ab1602d39",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "XMAS-4090-LM-6"
+                  ],
+                  "expected": true,
+                  "expectedHash": "43efb278e7c3dee7491e9d9de18f9d3015b152d8821cb8023fa2640e43646df9",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "XMAS-2053-PJ-9"
+                  ],
+                  "expectedHash": "24a7e77b388f236d8c0100b7537e4ed8c12454eaef37214af1d4710ab2100d1e",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "XMAS-2138-DJ-6"
+                  ],
+                  "expectedHash": "c781a1b46408bbbfe995b92d0bae50c7bd2d1e69dfd1b93df1d01e3f00b9505f",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "is_valid",
+              "id": "is-valid-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "48fef290bcd47b8cc5374ddd0af7f6b4c77610bd3f11b3a2c2e8f939b46231e1",
+              "id": "batch-summary-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 150,
+      "brief": "Write `rail_fence_decrypt(text, rails)`. A rail fence cipher writes the text in a zigzag across `rails` rows (down to the bottom row, back up to the top, repeat), then reads the rows off left to right, top to bottom, to make the ciphertext. Your job is to reverse that: work out which row each position in the original text belongs to, then place the ciphertext's characters back into those positions in order. Run it on `CIPHERTEXT` with `RAILS` and submit the plaintext.",
+      "checkpointMeta": [
+        {
+          "id": "rail-fence-decrypt-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "plaintext-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 25,
+      "hints": [
+        "Figure out the zigzag row pattern first (0, 1, 2, ..., rails-1, rails-2, ..., 1, 0, 1, 2, ...) for every position in the text, before worrying about the actual letters.",
+        "Once you know which row each position belongs to, the positions sorted by row (keeping original order within a row) tell you the order the ciphertext's characters need to go back into. Python's `sorted()` with a `key` function, and the fact it's stable, does exactly this.",
+        "Skeleton: build `pattern`, a list the same length as the text, where `pattern[i]` is the row position `i` would sit on (bounce a `row` counter up and down by 1 each step). Then `order = sorted(range(len(text)), key=lambda i: pattern[i])` gives you the positions in the order the ciphertext's characters fill them. Walk through `text` and `order` together to rebuild the original string."
+      ],
+      "id": "rail-fence",
+      "notes": "The trick here is separating 'where does each position go' from 'what's the actual character' - work out the index mapping first, as plain numbers, then apply it. That separation makes a fiddly problem much easier to get right, and the same idea underlies most shuffling and interleaving code.",
+      "story": "The last readable instructions for de-icing the runway were written in a rail fence cipher by whoever set up the backup system, and that person left for the holidays three hours ago.",
+      "tier": "hard",
+      "title": "Rail Fence Riddle",
+      "topics": [
+        "cryptography",
+        "index arithmetic",
+        "zigzag generation"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Shtahn e hulgtosaras iwivenutn i o",
+                    5
+                  ],
+                  "expected": "Snow is heavier than usual tonight",
+                  "expectedHash": "8c4c43803a6857f09d89ffd5dbb5e62b3425b186349479edf9927408026c9c8e",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Dnhaweedtees alf  tl",
+                    3
+                  ],
+                  "expected": "Defend the east wall",
+                  "expectedHash": "678ab8d0daae01c2fe5480748d45823d66c1fb14be0d48224cc231fc886b257c",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "W  eiseeggtedbg lh ronon  gregai aei",
+                    4
+                  ],
+                  "expectedHash": "3cdc5d335e3df08baad25b10fe12b705ad48d9e0f783c96c962194a5e65549c1",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "Hl h ieutlmrigodteln ni onn",
+                    2
+                  ],
+                  "expectedHash": "3a78fad6562fde7891716568e1be7464ba77886a0d9de5f79b3b94393a0f3e91",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "rail_fence_decrypt",
+              "id": "rail-fence-decrypt-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "001b56635b554ab18d88b5fb06af753b3b5d47157f481b1cfbfa231791018c3e",
+              "id": "plaintext-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Dnhaweedtees alf  tl",
+                    3
+                  ],
+                  "expected": "Defend the east wall",
+                  "expectedHash": "17bb0453475debedc0e523a3b9830564359f9294a8a556f8b3ebf5110228ca78",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Shtahn e hulgtosaras iwivenutn i o",
+                    5
+                  ],
+                  "expected": "Snow is heavier than usual tonight",
+                  "expectedHash": "5b7477ec2ef8915007e8e7db786e502256c35ad9ed4895f3ceb1edb933881c47",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Hl h ieutlmrigodteln ni onn",
+                    2
+                  ],
+                  "expectedHash": "551d74bceb4a7dbce50c9a7ec4b870164197295d90a3c982caa9e64b69064822",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "W  eiseeggtedbg lh ronon  gregai aei",
+                    4
+                  ],
+                  "expectedHash": "5af6d51141aa1189854b43f809f7fd40c4f5d05fe6b46146bbebd14ecf7d1bdc",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "rail_fence_decrypt",
+              "id": "rail-fence-decrypt-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "2e80dd9aa80256a462ec85db7ec93f5bdeb4c5da102a4132d076974d3668929e",
+              "id": "plaintext-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    "Shtahn e hulgtosaras iwivenutn i o",
+                    5
+                  ],
+                  "expected": "Snow is heavier than usual tonight",
+                  "expectedHash": "8c4c43803a6857f09d89ffd5dbb5e62b3425b186349479edf9927408026c9c8e",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Dnhaweedtees alf  tl",
+                    3
+                  ],
+                  "expected": "Defend the east wall",
+                  "expectedHash": "678ab8d0daae01c2fe5480748d45823d66c1fb14be0d48224cc231fc886b257c",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    "Hl h ieutlmrigodteln ni onn",
+                    2
+                  ],
+                  "expectedHash": "551d74bceb4a7dbce50c9a7ec4b870164197295d90a3c982caa9e64b69064822",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    "W  eiseeggtedbg lh ronon  gregai aei",
+                    4
+                  ],
+                  "expectedHash": "5af6d51141aa1189854b43f809f7fd40c4f5d05fe6b46146bbebd14ecf7d1bdc",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "rail_fence_decrypt",
+              "id": "rail-fence-decrypt-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "0c4bada44001f318a38a8f101c046136c5a4cf11cf5350a3389b0ffe13e32407",
+              "id": "plaintext-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 150,
+      "brief": "Write `shortest_path(grid)`. `grid` is a list of equal-length strings using `#` for a wall, `.` for open space, `S` for the start and `G` for the goal. Moving up, down, left or right (no diagonals) costs one step. Return the number of steps in the shortest route from `S` to `G`, or `-1` if there isn't one. Run it on `MAP` and submit the step count.",
+      "checkpointMeta": [
+        {
+          "id": "shortest-path-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "full-map-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 30,
+      "hints": [
+        "This is a shortest-path-in-an-unweighted-grid problem, which means breadth-first search (BFS): explore everything 1 step away, then everything 2 steps away, and so on, using a queue so you always explore in that order.",
+        "`collections.deque` is a queue that's fast at both ends. Keep a set of visited cells so you never queue the same cell twice, and store `(row, col, distance)` (or similar) in the queue so you know how far you've travelled when you reach `G`.",
+        "Skeleton: find `S`'s coordinates, put `(start, 0)` in a deque, and mark it visited. While the deque isn't empty, pop from the left; if that cell is `G`, return its distance. Otherwise, for each of the 4 neighbouring cells that are in bounds, not a wall, and not visited, mark them visited and push `(neighbour, distance + 1)`. If the deque empties without finding `G`, return `-1`."
+      ],
+      "id": "sleigh-route",
+      "notes": "BFS is the standard way to find the shortest route when every step costs the same. The 'mark visited the moment you queue it, not when you process it' detail is the single most common source of bugs here - skip it and the same cell gets queued (and counted) more than once.",
+      "story": "The rooftop routing system went down mid-flight-plan and the sleigh needs the shortest safe route from the yard to the roof hatch, through a grid full of chimneys it can't fly through.",
+      "tier": "hard",
+      "title": "Route to the Roof",
+      "topics": [
+        "BFS",
+        "queues (collections.deque)",
+        "2D grids"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "S...",
+                      "....",
+                      "....",
+                      "...G"
+                    ]
+                  ],
+                  "expected": 6,
+                  "expectedHash": "03f923197cccd5b4af4af343baf609406e40c5511199cf1c8f2b8c458a777d79",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "S#G"
+                    ]
+                  ],
+                  "expected": -1,
+                  "expectedHash": "3718ef605651fdca3f42011fcf611322cb4db26934aaec3eddd19437dbf07993",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "S#.",
+                      "...",
+                      ".#G"
+                    ]
+                  ],
+                  "expectedHash": "df3d74039b4b8076b58ee0a7d31da1b2fddfdbe05de7403be40d2a38e4bad3ca",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "S...#",
+                      "#...#",
+                      ".....",
+                      ".#...",
+                      ".#..G"
+                    ]
+                  ],
+                  "expectedHash": "6aed5c318b66a73041b7e96945adf6f8684905dfe2e64b31249b7b3364c767ec",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "shortest_path",
+              "id": "shortest-path-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "76a19498dfa5da3fc7d04f176167b99c74b83f6dde5a803c432a7beccf2e603a",
+              "id": "full-map-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "S...",
+                      "....",
+                      "....",
+                      "...G"
+                    ]
+                  ],
+                  "expected": 6,
+                  "expectedHash": "03f923197cccd5b4af4af343baf609406e40c5511199cf1c8f2b8c458a777d79",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "S#G"
+                    ]
+                  ],
+                  "expected": -1,
+                  "expectedHash": "3718ef605651fdca3f42011fcf611322cb4db26934aaec3eddd19437dbf07993",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "S#.",
+                      "...",
+                      ".#G"
+                    ]
+                  ],
+                  "expectedHash": "df3d74039b4b8076b58ee0a7d31da1b2fddfdbe05de7403be40d2a38e4bad3ca",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "S....",
+                      ".....",
+                      "..#..",
+                      "#....",
+                      ".#..G"
+                    ]
+                  ],
+                  "expectedHash": "6aed5c318b66a73041b7e96945adf6f8684905dfe2e64b31249b7b3364c767ec",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "shortest_path",
+              "id": "shortest-path-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "76a19498dfa5da3fc7d04f176167b99c74b83f6dde5a803c432a7beccf2e603a",
+              "id": "full-map-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "S...",
+                      "....",
+                      "....",
+                      "...G"
+                    ]
+                  ],
+                  "expected": 6,
+                  "expectedHash": "03f923197cccd5b4af4af343baf609406e40c5511199cf1c8f2b8c458a777d79",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "S#G"
+                    ]
+                  ],
+                  "expected": -1,
+                  "expectedHash": "3718ef605651fdca3f42011fcf611322cb4db26934aaec3eddd19437dbf07993",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "S#.",
+                      "...",
+                      ".#G"
+                    ]
+                  ],
+                  "expectedHash": "df3d74039b4b8076b58ee0a7d31da1b2fddfdbe05de7403be40d2a38e4bad3ca",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "S....",
+                      "#....",
+                      ".....",
+                      "..#..",
+                      "....G"
+                    ]
+                  ],
+                  "expectedHash": "6aed5c318b66a73041b7e96945adf6f8684905dfe2e64b31249b7b3364c767ec",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "shortest_path",
+              "id": "shortest-path-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "76a19498dfa5da3fc7d04f176167b99c74b83f6dde5a803c432a7beccf2e603a",
+              "id": "full-map-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 150,
+      "brief": "A box is a list where each item is either the string `\"present\"` (an ordinary gift), the string `\"golden\"` (the golden ticket - there's exactly one), or another box (a nested list). Write `count_presents(boxes)` (how many items in total, at every depth), `max_depth(boxes)` (how many levels deep the nesting goes, counting the top level as 1), and `find_path(boxes)` (the list of indices that lead to the golden ticket, e.g. `[2, 0, 1]` means `boxes[2][0][1]`). Run it on `BOXES` and submit `depth:path` for the golden ticket, e.g. `3:2-0-1`.",
+      "checkpointMeta": [
+        {
+          "id": "count-presents-tests",
+          "kind": "tests",
+          "weight": 30
+        },
+        {
+          "id": "max-depth-tests",
+          "kind": "tests",
+          "weight": 30
+        },
+        {
+          "id": "golden-ticket-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 25,
+      "hints": [
+        "All three functions have the same shape: look at each item in the box; if it's itself a box (a list), recurse into it; otherwise, it's a plain item. `isinstance(item, list)` tells you which case you're in.",
+        "`count_presents` adds 1 for every plain item and recurses (adding the result) for every nested box. `max_depth` is 1 plus the biggest `max_depth` of any nested box, or just 1 if there are none. `find_path` recurses into each nested box and, if the golden ticket turns up inside it, puts that box's index at the front of the path it returns.",
+        "Skeleton for `find_path`: for each `index, item` in `enumerate(boxes)`, if `item` is a list, recurse - if the recursive call returns something other than `None`, return `[index] + that_result`. If `item == \"golden\"`, return `[index]`. If you reach the end of the loop having found nothing, return `None`."
+      ],
+      "id": "nested-presents",
+      "notes": "This is recursion on a nested structure: the function calls itself on the smaller boxes inside the big one, and the base case is a plain item that isn't a box at all. The same shape handles any nested data - folders inside folders, comments replying to comments, categories inside categories.",
+      "story": "One box in the gift-wrapping hall has presents hidden inside presents, arbitrarily deep, and somewhere in there is a golden ticket Pixel needs located before the hall closes.",
+      "tier": "hard",
+      "title": "Presents Within Presents",
+      "topics": [
+        "recursion",
+        "nested lists"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "present",
+                      "present",
+                      [
+                        "present"
+                      ]
+                    ]
+                  ],
+                  "expected": 3,
+                  "expectedHash": "d5897b076b462e472f3d8244444b7c64ef76cfe6b7d15b84b14e8e62a63bf4a7",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        [
+                          "present"
+                        ]
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present",
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expected": 5,
+                  "expectedHash": "502ccb162b9666e36f287072779552b160af587bf67427f1e7baf8e4746421ae",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "present",
+                        "present"
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "b889a151d467cc2b3e6984c865e7a6d1e290f0c53b89cdfd2a0661c62f6b08db",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "present"
+                    ]
+                  ],
+                  "expectedHash": "24428fc5fe8a214478df1f720d41e9f72eda91173924e56b49b9221837929ed6",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "count_presents",
+              "id": "count-presents-tests",
+              "kind": "tests",
+              "weight": 30
+            },
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "present",
+                      "present",
+                      [
+                        "present"
+                      ]
+                    ]
+                  ],
+                  "expected": 2,
+                  "expectedHash": "36a520cdb36824acc12e8fe159299c302839ed8e8f4014a28645a05e68659ebf",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        [
+                          "present"
+                        ]
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present",
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expected": 3,
+                  "expectedHash": "95356dc2d76ad0a5a472634ca566ea4750ebfca2c466ffc9466e81f6de9dd2ff",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "present",
+                        "present"
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "066f4ee7dc177f9f6fbd1ee7401ad9a0adaeeeac3abcfde3921f4659cecfccb4",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "present"
+                    ]
+                  ],
+                  "expectedHash": "15552e9a9b570d263129832b083dabca3968c385707e70484acbd972e23fc63a",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "max_depth",
+              "id": "max-depth-tests",
+              "kind": "tests",
+              "weight": 30
+            },
+            {
+              "expectedHash": "8fae98c1d1e64836adbd231f85f40b10edb34937c74a4d6eedd49fbc124a810d",
+              "id": "golden-ticket-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        "present",
+                        "present"
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expected": 5,
+                  "expectedHash": "b3f6df91552b7983347b6f239bc99cae165aed990806b6b47753cecdf05c26d2",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        [
+                          "present"
+                        ]
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present",
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expected": 5,
+                  "expectedHash": "502ccb162b9666e36f287072779552b160af587bf67427f1e7baf8e4746421ae",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "present",
+                      "present",
+                      [
+                        "present"
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "d2fe4b0930204922a7b9fafc49c186662ff9f764fd91d410d4651d752d0c0da2",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "present"
+                    ]
+                  ],
+                  "expectedHash": "24428fc5fe8a214478df1f720d41e9f72eda91173924e56b49b9221837929ed6",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "count_presents",
+              "id": "count-presents-tests",
+              "kind": "tests",
+              "weight": 30
+            },
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        "present",
+                        "present"
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expected": 3,
+                  "expectedHash": "ff60240ee9aea7904d53ac11ee570da8f94ada8e4e3250f43efa425734df807c",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        [
+                          "present"
+                        ]
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present",
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expected": 3,
+                  "expectedHash": "95356dc2d76ad0a5a472634ca566ea4750ebfca2c466ffc9466e81f6de9dd2ff",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "present",
+                      "present",
+                      [
+                        "present"
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "24d320979e4e6ae1e80e6f588622a9666db2c94a6872d15c5d9b2ae4e5b974be",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      "present"
+                    ]
+                  ],
+                  "expectedHash": "15552e9a9b570d263129832b083dabca3968c385707e70484acbd972e23fc63a",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "max_depth",
+              "id": "max-depth-tests",
+              "kind": "tests",
+              "weight": 30
+            },
+            {
+              "expectedHash": "88a727560a5542f04e35407ab8a7a25b2196991b84855a41cafceac314635042",
+              "id": "golden-ticket-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "present"
+                    ]
+                  ],
+                  "expected": 1,
+                  "expectedHash": "ad1d67ef569200a4073efc24ad1126e601a84ed7b64d539c5d8b3b0b6f3b5539",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "present",
+                        "present"
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expected": 5,
+                  "expectedHash": "502ccb162b9666e36f287072779552b160af587bf67427f1e7baf8e4746421ae",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "present",
+                      "present",
+                      [
+                        "present"
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "d2fe4b0930204922a7b9fafc49c186662ff9f764fd91d410d4651d752d0c0da2",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        [
+                          "present"
+                        ]
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present",
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "7914ac7705c545ebebb979ec5d21d59b13f8ab7314dda1c7a02242005745974d",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "count_presents",
+              "id": "count-presents-tests",
+              "kind": "tests",
+              "weight": 30
+            },
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      "present"
+                    ]
+                  ],
+                  "expected": 1,
+                  "expectedHash": "5bb194c901fcb79868a3235a5d52ab5b71c91336f1b0fcc13a123121facc1f28",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "present",
+                        "present"
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expected": 3,
+                  "expectedHash": "95356dc2d76ad0a5a472634ca566ea4750ebfca2c466ffc9466e81f6de9dd2ff",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      "present",
+                      "present",
+                      [
+                        "present"
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "24d320979e4e6ae1e80e6f588622a9666db2c94a6872d15c5d9b2ae4e5b974be",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        [
+                          "present"
+                        ]
+                      ],
+                      "present",
+                      [
+                        "present",
+                        [
+                          "present",
+                          "present"
+                        ]
+                      ]
+                    ]
+                  ],
+                  "expectedHash": "f9063bae15112264e721424ef794d08f98ba9978551c593cad77a0f3b4c55afa",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "max_depth",
+              "id": "max-depth-tests",
+              "kind": "tests",
+              "weight": 30
+            },
+            {
+              "expectedHash": "8b5b3aee5ad9700899012ffbdbf18349d1dba6d399b4bcbdadc3b072f9a54275",
+              "id": "golden-ticket-flag",
+              "kind": "flag",
+              "normalise": "trim",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 100,
+      "brief": "The stub already gives you two working functions: `letter_frequencies(text)`, which counts how often each letter appears, and `apply_key(text, key_map)`, which swaps letters according to a `{cipher_letter: plain_letter}` dictionary you build. In English text, `e` and `t` are usually the most common letters, and `the`, `and`, `to` are usually the most common short words. Use `letter_frequencies` on `CIPHERTEXT` to find the most frequent cipher letters, guess what they stand for, build up `KEY_MAP` a few letters at a time with `apply_key`, and read the message as it clears up. Submit the secret word.",
+      "checkpointMeta": [
+        {
+          "id": "secret-word-flag",
+          "kind": "flag",
+          "weight": 100
+        }
+      ],
+      "estMinutes": 30,
+      "hints": [
+        "Count how often each letter appears with `letter_frequencies(CIPHERTEXT)`, then look at the two or three most frequent cipher letters first - they're very likely standing in for `e` and `t`.",
+        "Build `KEY_MAP` a few pairs at a time and call `apply_key(CIPHERTEXT, KEY_MAP)` after each guess. Letters you haven't mapped yet are left alone, so you'll see the message slowly turn from nonsense into partly-readable text as you go.",
+        "Short, repeated cipher words are a big giveaway: a one-letter word is almost always `a` or `I`; a very common three-letter word is often `the` or `and`. Once a few common words resolve, double letters and word endings like `ing` fill in the rest fast."
+      ],
+      "id": "frequency-forensics",
+      "notes": "Simple substitution ciphers are beaten by statistics, not brute force: English letters and short words have a very predictable frequency pattern, and that pattern survives being scrambled by a fixed substitution. The same idea (known statistical structure plus a one-to-one mapping) is the whole premise behind frequency analysis as a cryptanalysis technique.",
+      "story": "Permafrost's last note is scrambled with a simple substitution: every letter always stands in for the same other letter, but nobody knows which maps to which.",
+      "tier": "bonus",
+      "title": "Frequency Forensics",
+      "topics": [
+        "dictionaries",
+        "counting",
+        "sorting by value",
+        "substitution cipher"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "expectedHash": "293e7c604a863c39e2a483dd0e493aff71602439f9e2392145f176a2cd32997e",
+              "id": "secret-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 100
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "expectedHash": "0640eed5975e9a42368d63b0b418796eb314fa59e061372b66e99c5beca649af",
+              "id": "secret-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 100
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "expectedHash": "cef26aa38df90c54e04ca65c1f8bada1cfde9b2424e6f40019deb34613155e2d",
+              "id": "secret-word-flag",
+              "kind": "flag",
+              "normalise": "words",
+              "weight": 100
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 100,
+      "brief": "Write `best_value(items, capacity)`. `items` is a list of `(weight, value)` tuples; you may take each item at most once (it's whole or not at all - no splitting a crate), and the total weight must not exceed `capacity`. Return the highest total value achievable. Picking by the best value-per-kilo first doesn't always give the best total here - it's worth checking combinations properly. Run it on `ITEMS` with `CAPACITY` and submit the best value.",
+      "checkpointMeta": [
+        {
+          "id": "best-value-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "sleigh-total-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 30,
+      "hints": [
+        "This is the classic 0/1 knapsack problem: each item is taken entirely or not at all, and you're choosing a subset that fits the capacity while maximising total value. Picking the best value-per-kilo item first (the 'greedy' approach) can lock in a choice that blocks a better combination later.",
+        "Dynamic programming handles this cleanly: for each possible capacity from 0 up to the limit, track the best value achievable using only the items considered so far. Work through items one at a time, updating that table.",
+        "Skeleton: `best = [0] * (capacity + 1)`. For each `(weight, value)` in `items`, loop `cap` from `capacity` down to `weight`, and set `best[cap] = max(best[cap], best[cap - weight] + value)`. The counting-down direction matters - it stops you using the same item twice. The answer is `best[capacity]`."
+      ],
+      "id": "pack-the-sleigh",
+      "notes": "This is why 'obviously good' local choices (best value-per-kilo) don't always add up to the best overall answer - a classic lesson in optimisation. Dynamic programming avoids that trap by systematically checking what's achievable at every capacity, built up from smaller sub-problems; brute-forcing every subset works too here because the item count is kept small on purpose.",
+      "story": "The sleigh has a hard weight limit and a yard full of crates, and whoever packs it first keeps grabbing the heaviest-looking crates without checking if that's actually the best use of the space.",
+      "tier": "bonus",
+      "title": "Pack the Sleigh",
+      "topics": [
+        "recursion or itertools",
+        "optimisation"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        10,
+                        60
+                      ],
+                      [
+                        20,
+                        100
+                      ],
+                      [
+                        30,
+                        120
+                      ]
+                    ],
+                    50
+                  ],
+                  "expected": 220,
+                  "expectedHash": "d68ebdf288344ddefb14677b5ccec8e7628e1ecdaf70c6f69629401331abcb6b",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        5,
+                        10
+                      ],
+                      [
+                        4,
+                        40
+                      ],
+                      [
+                        6,
+                        30
+                      ],
+                      [
+                        3,
+                        50
+                      ]
+                    ],
+                    10
+                  ],
+                  "expected": 90,
+                  "expectedHash": "b1fe6ccc8accc796375410f3e46394f683d2caabf5b783571ddb6d7f362cbfa2",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        4,
+                        5
+                      ],
+                      [
+                        5,
+                        6
+                      ]
+                    ],
+                    5
+                  ],
+                  "expectedHash": "602258d3b69c745deb7dc4dc7dcc0c751daf7dad79c629781c7d2523fdb2d783",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    0
+                  ],
+                  "expectedHash": "f5bf1fe396784a73390025122a1fdc0835b2cfa30684d6da0b532379a6ed8724",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "best_value",
+              "id": "best-value-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "61f4fd7477cc97b41ea5ce74975d7b61d66cb9d0b516368d41e6fafc5e6e2364",
+              "id": "sleigh-total-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        10,
+                        60
+                      ],
+                      [
+                        20,
+                        100
+                      ],
+                      [
+                        30,
+                        120
+                      ]
+                    ],
+                    50
+                  ],
+                  "expected": 220,
+                  "expectedHash": "d68ebdf288344ddefb14677b5ccec8e7628e1ecdaf70c6f69629401331abcb6b",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        5,
+                        10
+                      ],
+                      [
+                        4,
+                        40
+                      ],
+                      [
+                        6,
+                        30
+                      ],
+                      [
+                        3,
+                        50
+                      ]
+                    ],
+                    10
+                  ],
+                  "expected": 90,
+                  "expectedHash": "b1fe6ccc8accc796375410f3e46394f683d2caabf5b783571ddb6d7f362cbfa2",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        4,
+                        5
+                      ],
+                      [
+                        5,
+                        6
+                      ]
+                    ],
+                    5
+                  ],
+                  "expectedHash": "602258d3b69c745deb7dc4dc7dcc0c751daf7dad79c629781c7d2523fdb2d783",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    0
+                  ],
+                  "expectedHash": "f5bf1fe396784a73390025122a1fdc0835b2cfa30684d6da0b532379a6ed8724",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "best_value",
+              "id": "best-value-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "6263d92ed51d2be43acf0d02df163ac8f91c82253fbf14e249553cc3af50401b",
+              "id": "sleigh-total-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        10,
+                        60
+                      ],
+                      [
+                        20,
+                        100
+                      ],
+                      [
+                        30,
+                        120
+                      ]
+                    ],
+                    50
+                  ],
+                  "expected": 220,
+                  "expectedHash": "d68ebdf288344ddefb14677b5ccec8e7628e1ecdaf70c6f69629401331abcb6b",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        5,
+                        10
+                      ],
+                      [
+                        4,
+                        40
+                      ],
+                      [
+                        6,
+                        30
+                      ],
+                      [
+                        3,
+                        50
+                      ]
+                    ],
+                    10
+                  ],
+                  "expected": 90,
+                  "expectedHash": "b1fe6ccc8accc796375410f3e46394f683d2caabf5b783571ddb6d7f362cbfa2",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        2,
+                        3
+                      ],
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        4,
+                        5
+                      ],
+                      [
+                        5,
+                        6
+                      ]
+                    ],
+                    5
+                  ],
+                  "expectedHash": "602258d3b69c745deb7dc4dc7dcc0c751daf7dad79c629781c7d2523fdb2d783",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        1
+                      ]
+                    ],
+                    0
+                  ],
+                  "expectedHash": "f5bf1fe396784a73390025122a1fdc0835b2cfa30684d6da0b532379a6ed8724",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "best_value",
+              "id": "best-value-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "007a444fc39156fe7574ef1dce98e1585dc870e07e53d7b39294a8af7f2dd776",
+              "id": "sleigh-total-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "basePoints": 100,
+      "brief": "Write a small class hierarchy: a base class `Elf` with a method `toys_per_hour()`, and three subclasses overriding it - `DayElf` returns 5, `NightElf` returns 7, and `SeniorElf` returns 10. Then write `class Workshop` with `__init__(self, elves)` storing a list of elf instances, and `run_shift(self, hours)` returning the total toys made by every elf in `hours` hours. Finally, write `total_toys(roster, hours)`: `roster` is a list of `(elf_type, count)` pairs, where `elf_type` is `\"day\"`, `\"night\"` or `\"senior\"` - build a `Workshop` from it and return `workshop.run_shift(hours)`. Run it on `ROSTER` with `HOURS` and submit the total.",
+      "checkpointMeta": [
+        {
+          "id": "total-toys-tests",
+          "kind": "tests",
+          "weight": 60
+        },
+        {
+          "id": "shift-total-flag",
+          "kind": "flag",
+          "weight": 40
+        }
+      ],
+      "estMinutes": 25,
+      "hints": [
+        "Each elf subclass only needs to override one thing: `toys_per_hour()`. That's polymorphism - calling the same method name on different objects and getting behaviour specific to each one's class.",
+        "`Workshop.run_shift(hours)` doesn't need to know which subclass each elf is. It just calls `elf.toys_per_hour()` on every elf in its list and multiplies by `hours` - the right number comes back automatically because of which class the elf actually is.",
+        "Skeleton: `class Elf:` with `def toys_per_hour(self): return 0`. Each subclass overrides just that method. `total_toys(roster, hours)` loops over `roster`, creates `count` instances of the matching subclass for each `(elf_type, count)` pair, puts them all in one list, builds a `Workshop` with it, and calls `run_shift(hours)`."
+      ],
+      "id": "elf-workshop",
+      "notes": "This is polymorphism in its plainest form: one method name, several classes, each with its own version. Calling code (`run_shift`) never needs an `if` statement to check which subclass it's dealing with - that's the whole point of overriding a method instead of branching on a type.",
+      "story": "The shift roster survived, but the toy-counting spreadsheet that used to total everyone's output didn't, and the night shift wants to know their numbers before they go home.",
+      "tier": "bonus",
+      "title": "The Elf Workshop",
+      "topics": [
+        "classes",
+        "inheritance",
+        "polymorphism"
+      ],
+      "variants": [
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        "day",
+                        2
+                      ]
+                    ],
+                    3
+                  ],
+                  "expected": 30,
+                  "expectedHash": "cb07f1332dc64ad1b98c8c28a5b82be6441a9238a054f6e5ec569a0d77cadf0b",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "senior",
+                        3
+                      ]
+                    ],
+                    1
+                  ],
+                  "expected": 30,
+                  "expectedHash": "f13f3e8a25e5911f5472414adbee02c7dd584dcddc33f0b0e24602cfc8392640",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "night",
+                        1
+                      ],
+                      [
+                        "senior",
+                        1
+                      ]
+                    ],
+                    2
+                  ],
+                  "expectedHash": "fd1a2c7dd606e73609b7a764aceef027d583dd27df66fb870e2c45263669162e",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "day",
+                        1
+                      ],
+                      [
+                        "night",
+                        1
+                      ],
+                      [
+                        "senior",
+                        1
+                      ]
+                    ],
+                    4
+                  ],
+                  "expectedHash": "e697c1fbbff5a96edc340213d90775f0bbd50887a20a44aa973f6053bdeeb459",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "total_toys",
+              "id": "total-toys-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "f279a946ca4858479f11ef58c6452b236b7091d97bebbefefc53d957673546b5",
+              "id": "shift-total-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 0
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        "day",
+                        2
+                      ]
+                    ],
+                    3
+                  ],
+                  "expected": 30,
+                  "expectedHash": "cb07f1332dc64ad1b98c8c28a5b82be6441a9238a054f6e5ec569a0d77cadf0b",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "senior",
+                        3
+                      ]
+                    ],
+                    1
+                  ],
+                  "expected": 30,
+                  "expectedHash": "f13f3e8a25e5911f5472414adbee02c7dd584dcddc33f0b0e24602cfc8392640",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "day",
+                        1
+                      ],
+                      [
+                        "night",
+                        1
+                      ],
+                      [
+                        "senior",
+                        1
+                      ]
+                    ],
+                    4
+                  ],
+                  "expectedHash": "6e6ab554e4fbeff6d872eca2cc964e95076f7d1aa4353e7c5835613518ffd272",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "night",
+                        1
+                      ],
+                      [
+                        "senior",
+                        1
+                      ]
+                    ],
+                    2
+                  ],
+                  "expectedHash": "10e5cf3c8d47c6ef40ba8026b439ffb4462ac73e55df033ecfd2c55c1586a68f",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "total_toys",
+              "id": "total-toys-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "a7aa7f8fd75d607b0b283d843744b189dac4fb3bcc4bb68208d81a4725d855d2",
+              "id": "shift-total-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "cases": [
+                {
+                  "args": [
+                    [
+                      [
+                        "day",
+                        2
+                      ]
+                    ],
+                    3
+                  ],
+                  "expected": 30,
+                  "expectedHash": "cb07f1332dc64ad1b98c8c28a5b82be6441a9238a054f6e5ec569a0d77cadf0b",
+                  "index": 0,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "day",
+                        1
+                      ],
+                      [
+                        "night",
+                        1
+                      ],
+                      [
+                        "senior",
+                        1
+                      ]
+                    ],
+                    4
+                  ],
+                  "expected": 88,
+                  "expectedHash": "1f0855e6ed90e4815db65823d330d3405030c166c04b6eee0a6749b8e095bb2a",
+                  "index": 1,
+                  "visible": true
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "senior",
+                        3
+                      ]
+                    ],
+                    1
+                  ],
+                  "expectedHash": "7d74da1c1ab2ac8cc161e55ff485a6cdea92b0c2142d1d91cfa4f0eb5ca80be7",
+                  "index": 2,
+                  "visible": false
+                },
+                {
+                  "args": [
+                    [
+                      [
+                        "night",
+                        1
+                      ],
+                      [
+                        "senior",
+                        1
+                      ]
+                    ],
+                    2
+                  ],
+                  "expectedHash": "10e5cf3c8d47c6ef40ba8026b439ffb4462ac73e55df033ecfd2c55c1586a68f",
+                  "index": 3,
+                  "visible": false
+                }
+              ],
+              "functionName": "total_toys",
+              "id": "total-toys-tests",
+              "kind": "tests",
+              "weight": 60
+            },
+            {
+              "expectedHash": "97cca33376e8adebb1a22ebf1a8221b6ee0870e4a0af358cc0fa3d40e49dbd2b",
+              "id": "shift-total-flag",
+              "kind": "flag",
+              "normalise": "digits",
+              "weight": 40
+            }
+          ],
+          "variant": 2
+        }
+      ]
+    }
+  ]
+}

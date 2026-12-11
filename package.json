@@ -1,0 +1,36 @@
+{
+  "name": "operation-permafrost",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "build:challenges": "python tools/build_challenges.py",
+    "check:hashes": "node tools/check-hashes.mjs",
+    "sync:pyodide": "node tools/sync-pyodide.mjs",
+    "doctor": "npx react-doctor@latest"
+  },
+  "dependencies": {
+    "@codemirror/lang-python": "^6.2.1",
+    "@react-pdf/renderer": "^4.3.1",
+    "@uiw/react-codemirror": "^4.25.2",
+    "fflate": "^0.8.2",
+    "qrcode-generator": "^1.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.9.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "pyodide": "^0.28.3",
+    "react-doctor": "^0.9.23",
+    "vite": "^8.4.0"
+  }
+}

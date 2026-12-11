@@ -1,0 +1,31 @@
+RewriteEngine On
+
+# Let real files/directories (including /api/*) resolve normally.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Everything else falls back to index.html so React Router can handle
+# client-side routes (e.g. a hard refresh).
+RewriteRule ^ index.html [L]
+
+# Never expose configuration or version-control files.
+<FilesMatch "^\.(config\.json|config\.example\.json|git.*|env.*)$">
+  Require all denied
+</FilesMatch>
+
+# WebAssembly and JSON types.
+AddType application/wasm .wasm
+AddType application/json .json
+
+# Compression.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/wasm
+</IfModule>
+
+# Long cache for the self-hosted Python runtime and fonts.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(wasm|zip|woff2|ttf)$">
+    Header set Cache-Control "public, max-age=2592000, immutable"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,6 @@
+[
+  { "payload": "testsalt|decrypt-tests|0|\"hello\"", "sha256": "4bcd8469aee23ba2dae7fdc0c3a4fd2a5577f2e59a74000c8eadc4c068e02aaf" },
+  { "payload": "testsalt|hidden-word-flag|cocoa", "sha256": "fb604a5a9ee976407b8b8aee3ff5ea714eafe4b77685b5f6e15a94c323556ae7" },
+  { "payload": "", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
+  { "payload": "unicode-café|decrypt-tests|2|[1,2,3]", "sha256": "8f03a1e0ff1cb8d3c6fb0764468b4b4236a727136cdf69b3da66a98a1c07bbfa" }
+]

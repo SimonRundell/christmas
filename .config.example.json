@@ -1,0 +1,11 @@
+{
+  "eventName": "Operation Permafrost",
+  "siteUrl": "https://christmas.toolsforteaching.co.uk",
+  "salt": "change-me-before-build",
+  "variantCount": 3,
+  "sessionMinutes": 150,
+  "submitInstructions": "Upload your PDF to the Teams Assignment called 'Christmas Challenge'.",
+  "hintPenaltyPct": [0, 10, 25, 50],
+  "rankThresholdsPct": [0, 10, 25, 40, 55, 70, 85, 100],
+  "coreMaxPoints": 1150
+}

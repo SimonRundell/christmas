@@ -1,0 +1,613 @@
+/*
+  Operation Permafrost: single stylesheet (DESIGN.md 7.1, CLAUDE.md CSS rules).
+  Palette and type are the fixed "cosy winter night" identity from
+  DESIGN.md 9.1, not a light/dark toggle: the whole site is one theme.
+*/
+
+:root {
+  /* Colour: DESIGN.md 9.1 */
+  --colour-night: #0b1f3a;
+  --colour-panel-dark: #14335c;
+  --colour-snow: #f7fafc;
+  --colour-cream: #fff8e7;
+  --colour-holly: #1f7a4d;
+  --colour-gold: #f2b544;
+  --colour-berry: #b3202f;
+  --colour-ink: #1b2433;
+  --colour-border: rgba(247, 250, 252, 0.16);
+  --colour-border-on-cream: rgba(27, 36, 51, 0.14);
+  --colour-focus-ring: var(--colour-gold);
+
+  /* Semantic aliases used by components */
+  --colour-bg: var(--colour-night);
+  --colour-surface: var(--colour-panel-dark);
+  --colour-reading-surface: var(--colour-cream);
+  --colour-text: var(--colour-snow);
+  --colour-text-on-cream: var(--colour-ink);
+  --colour-text-muted: rgba(247, 250, 252, 0.72);
+  --colour-success: var(--colour-holly);
+  --colour-warning: var(--colour-gold);
+  --colour-danger: var(--colour-berry);
+
+  /* Type: DESIGN.md 9.1. Fira Sans / Mountains of Christmas to be
+     self-hosted under public/fonts (section 9.1, 9.2); system fallbacks
+     carry the page until those files land. */
+  --font-body: 'Trebuchet MS', 'Fira Sans', system-ui, sans-serif;
+  --font-heading: 'Mountains of Christmas', 'Trebuchet MS', system-ui, sans-serif;
+  --font-code: 'Courier New', Courier, monospace;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --line-height: 1.55;
+
+  /* Space (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Shape and depth */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.24);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.32);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--colour-bg);
+  color: var(--colour-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 var(--space-4);
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+h2 {
+  font-size: var(--text-xl);
+}
+h3 {
+  font-size: var(--text-lg);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  max-width: 70ch;
+}
+
+code,
+pre,
+.skill-tree-code {
+  font-family: var(--font-code);
+}
+
+a {
+  color: var(--colour-gold);
+}
+a:hover {
+  color: var(--colour-snow);
+}
+
+/* Visible focus ring on every interactive element (CLAUDE.md a11y). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--colour-focus-ring);
+  outline-offset: 2px;
+}
+
+button,
+.button {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--colour-border);
+  background: var(--colour-panel-dark);
+  color: var(--colour-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--duration-base) var(--ease), transform var(--duration-fast) var(--ease);
+}
+button:hover,
+.button:hover {
+  background: #1c4274;
+}
+button:active,
+.button:active {
+  transform: translateY(1px);
+}
+
+.file-input-label {
+  font-weight: normal;
+  margin-bottom: 0;
+}
+
+.file-input-label input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.button--primary {
+  background: var(--colour-gold);
+  color: var(--colour-ink);
+  border-color: var(--colour-gold);
+  font-weight: 600;
+}
+.button--primary:hover {
+  background: #ffc766;
+}
+
+.button--secondary {
+  background: transparent;
+}
+
+.button--danger {
+  background: var(--colour-berry);
+  border-color: var(--colour-berry);
+  color: var(--colour-snow);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+input[type='text'] {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  min-height: 44px;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--colour-border);
+  background: var(--colour-panel-dark);
+  color: var(--colour-text);
+}
+
+/* Layout shells */
+
+.app-shell {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+}
+
+.panel {
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+  /* Ribbon gradient edge (DESIGN.md 9.1 "cosy winter night"): a slim
+     holly-to-gold-to-berry band, painted only in the border area via
+     the two-layer background trick (fill on padding-box, ribbon on
+     border-box), rather than a literal candy-cane or lights motif. */
+  background:
+    linear-gradient(var(--colour-panel-dark), var(--colour-panel-dark)) padding-box,
+    linear-gradient(120deg, var(--colour-holly), var(--colour-gold), var(--colour-berry)) border-box;
+}
+
+.panel--reading {
+  background:
+    linear-gradient(var(--colour-reading-surface), var(--colour-reading-surface)) padding-box,
+    linear-gradient(120deg, var(--colour-holly), var(--colour-gold), var(--colour-berry)) border-box;
+  color: var(--colour-text-on-cream);
+}
+
+.panel--reading a {
+  color: var(--colour-berry);
+}
+
+.about-logo {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.santa-card {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 51.25rem;
+  aspect-ratio: 2171 / 724;
+  margin: 0 auto var(--space-4);
+  background-image: url('/santa_title.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.santa-card__quote {
+  position: absolute;
+  inset: 12% 38% 32% 6%;
+  margin: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+  color: var(--colour-ink);
+  line-height: 1.3;
+  font-size: clamp(0.7rem, 2.4cqw, calc(var(--text-base) * 0.9));
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--colour-gold);
+  color: var(--colour-ink);
+  padding: var(--space-2) var(--space-4);
+  z-index: 100;
+}
+.skip-link:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+}
+
+.field {
+  margin-bottom: var(--space-4);
+}
+
+.field-hint {
+  color: var(--colour-text-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.status-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.status-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.status-ok::before {
+  content: '✔';
+  color: var(--colour-holly);
+}
+.status-fail::before {
+  content: '✘';
+  color: var(--colour-berry);
+}
+.status-pending::before {
+  content: '…';
+  color: var(--colour-text-muted);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(247, 250, 252, 0.12);
+  overflow: hidden;
+  border: 1px solid var(--colour-border);
+}
+.progress-bar__fill {
+  height: 100%;
+  background: var(--colour-gold);
+  transition: width var(--duration-base) var(--ease);
+}
+
+@media (min-width: 600px) {
+  .page {
+    padding: var(--space-8) var(--space-6) var(--space-12);
+  }
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding: var(--space-12) var(--space-8);
+  }
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.results-table th,
+.results-table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.card {
+  display: block;
+  background: var(--colour-panel-dark);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  color: var(--colour-text);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease), background var(--duration-base) var(--ease);
+}
+.card:hover {
+  background: #1c4274;
+  transform: translateY(-2px);
+}
+.card h3 {
+  margin-bottom: var(--space-2);
+}
+
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Challenge page (DESIGN.md 4.4): brief full width on top, workbench
+   full width below, at every screen size, so the code stays readable. */
+.challenge-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.tier-badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-3);
+}
+.tier-badge--easy {
+  background: var(--colour-holly);
+  color: var(--colour-snow);
+}
+.tier-badge--medium {
+  background: var(--colour-gold);
+  color: var(--colour-ink);
+}
+.tier-badge--hard {
+  background: var(--colour-berry);
+  color: var(--colour-snow);
+}
+.tier-badge--bonus {
+  background: var(--colour-ink);
+  color: var(--colour-gold);
+  border: 1px solid var(--colour-gold);
+}
+
+.hint {
+  margin-bottom: var(--space-3);
+}
+.hint summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.console {
+  background: #05101f;
+  color: var(--colour-snow);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  min-height: 80px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Snowfall (DESIGN.md 9.1): decorative, behind page content. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowfall__flake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: var(--colour-snow);
+  opacity: 0.7;
+  animation: snowfall-fall linear infinite;
+}
+
+@keyframes snowfall-fall {
+  from {
+    transform: translateY(-10px) translateX(0);
+  }
+  to {
+    transform: translateY(100vh) translateX(20px);
+  }
+}
+
+.app-shell > *:not(.snowfall) {
+  position: relative;
+  z-index: 1;
+}
+
+/* <main> is a later sibling of <nav> and spans the full page width, so
+   without this it paints over the settings dropdown wherever the two
+   overlap: the dropdown still looks fine (same navy either way) but
+   clicks land on <main> instead. Keep nav's whole stacking context,
+   dropdown included, above it. */
+.app-shell > nav[aria-label='Main'] {
+  z-index: 2;
+}
+
+/* Settings panel (DESIGN.md 10): font size, high-contrast editor, snow toggle. */
+.settings-panel {
+  display: inline-block;
+}
+
+.settings-panel summary {
+  cursor: pointer;
+}
+
+.settings-panel__body {
+  position: absolute;
+  right: 0;
+  width: 240px;
+  margin-top: var(--space-2);
+  padding: var(--space-4);
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  z-index: 2;
+}
+
+.settings-panel fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.settings-panel__option {
+  display: block;
+  margin-top: var(--space-1);
+}
+
+/* Solved celebration (DESIGN.md 9.1, 4.4): a small pop-in, never relied on for meaning. */
+.solved-banner {
+  animation: solved-pop var(--duration-base) var(--ease);
+}
+
+@keyframes solved-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* High-contrast editor theme (DESIGN.md 10): the className prop on
+   CodeMirror lands on an outer wrapper (@uiw/react-codemirror), not
+   on the .cm-editor element itself, so these are descendant rules. */
+.high-contrast-editor .cm-editor {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* The base theme's colour and Python syntax highlighting (keywords,
+   strings, etc.) are applied on top of .cm-editor's text colour via
+   their own spans, so they survive the override above untouched.
+   Force every token to the same white for a true black/white editor. */
+.high-contrast-editor .cm-content,
+.high-contrast-editor .cm-content * {
+  color: #ffffff !important;
+}
+
+.high-contrast-editor .cm-content {
+  caret-color: #ffff00;
+}
+
+.high-contrast-editor .cm-gutters {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-right: 1px solid #ffffff;
+}
