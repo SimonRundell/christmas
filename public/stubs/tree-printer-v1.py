@@ -11,7 +11,7 @@ Task:
    finishing with one trunk row of `(height - 1)` spaces then a single
    `|`. Join the rows with `\\n`.
 2. Run this file to print the tree for HEIGHT and ORNAMENT.
-3. Submit how many non-space characters the result contains as your
+3. Submit how many characters the tree contains (not counting spaces or newlines) as your
    flag answer.
 """
 

@@ -11,7 +11,8 @@ Task:
    spaces and punctuation pass through unchanged and don't consume a
    key letter. Keep the original case.
 2. Run this file on CIPHERTEXT with KEY.
-3. Submit the hidden code word as your flag answer.
+3. Submit the one code word the message tells you (not the whole
+   sentence) as your answer.
 """
 
 CIPHERTEXT = 'Fop mor kfkk fbfpirzc mv gvv dlldrw har jmhar stjx'

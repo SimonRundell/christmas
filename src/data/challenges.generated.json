@@ -82,10 +82,12 @@
               "weight": 50
             },
             {
+              "example": "Example: if the message ends 'ready for the big party', type: party",
               "expectedHash": "109d0b300ba297610e73dbdd1e3e36ca869f977034b99c86fc1fc84c6ac62070",
               "id": "hidden-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the LAST WORD of the decrypted message, nothing else.",
               "weight": 50
             }
           ],
@@ -140,10 +142,12 @@
               "weight": 50
             },
             {
+              "example": "Example: if the message ends 'ready for the big party', type: party",
               "expectedHash": "b30726000c6f4364fea420333921a15f1239828b5a9f2f28678d302bbb5f0532",
               "id": "hidden-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the LAST WORD of the decrypted message, nothing else.",
               "weight": 50
             }
           ],
@@ -198,10 +202,12 @@
               "weight": 50
             },
             {
+              "example": "Example: if the message ends 'ready for the big party', type: party",
               "expectedHash": "e64348c030369a2cad9ba16a9fd6088b5c3c3746107a52dd9e5c9222a14a7bd1",
               "id": "hidden-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the LAST WORD of the decrypted message, nothing else.",
               "weight": 50
             }
           ],
@@ -356,10 +362,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 7:alice",
               "expectedHash": "ab7ebeddc7715d5765b90bea104b8d05df7395b8203bc46c8a727472e5b98bb4",
               "id": "ledger-summary-flag",
               "kind": "flag",
               "normalise": "lower",
+              "prompt": "Type the number of nice names, a colon, then the nicest name.",
               "weight": 40
             }
           ],
@@ -480,10 +488,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 7:alice",
               "expectedHash": "49e79b96c36df00f86d06968171cb73d9b663158a3967d58c08f8c7f9bf42842",
               "id": "ledger-summary-flag",
               "kind": "flag",
               "normalise": "lower",
+              "prompt": "Type the number of nice names, a colon, then the nicest name.",
               "weight": 40
             }
           ],
@@ -603,10 +613,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 7:alice",
               "expectedHash": "a56a513f2d30e82a5add1f624b290069763ca3a5b3a2c0238b26e1bee1de825b",
               "id": "ledger-summary-flag",
               "kind": "flag",
               "normalise": "lower",
+              "prompt": "Type the number of nice names, a colon, then the nicest name.",
               "weight": 40
             }
           ],
@@ -691,10 +703,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 364",
               "expectedHash": "2494c632a7b40876dae64875060c5eb5c352b9c6fba6dd0c1ccd969973cfeaf6",
               "id": "total-gifts-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the total number of gifts as a number.",
               "weight": 40
             }
           ],
@@ -745,10 +759,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 364",
               "expectedHash": "3569fb01665e6a9035f87ceebf4dd1e4616f026de7ab8f3b36e3a33bc4cf35a4",
               "id": "total-gifts-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the total number of gifts as a number.",
               "weight": 40
             }
           ],
@@ -799,10 +815,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 364",
               "expectedHash": "8786629ec20f0fdd617a54ca4274d01d2f967bae2c37d6e2f9608f4203259030",
               "id": "total-gifts-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the total number of gifts as a number.",
               "weight": 40
             }
           ],
@@ -812,7 +830,7 @@
     },
     {
       "basePoints": 50,
-      "brief": "Write `build_tree(height, ornament)`. Return a multi-line string: row `i` (starting at 1) has `(height - i)` leading spaces then `ornament` repeated `2*i - 1` times, for `i` from 1 up to `height`, finishing with one trunk row of `(height - 1)` spaces then a single `|`. Join the rows with `\\n`. Run it with `HEIGHT` and `ORNAMENT` and submit how many non-space characters the result contains.",
+      "brief": "Write `build_tree(height, ornament)`. Return a multi-line string: row `i` (starting at 1) has `(height - i)` leading spaces then `ornament` repeated `2*i - 1` times, for `i` from 1 up to `height`, finishing with one trunk row of `(height - 1)` spaces then a single `|`. Join the rows with `\\n`. Run it with `HEIGHT` and `ORNAMENT` and submit how many characters the result contains, not counting spaces or newlines.",
       "checkpointMeta": [
         {
           "id": "build-tree-tests",
@@ -891,10 +909,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 25",
               "expectedHash": "072c0fd5fd951c9bcc2cbbb21684b43a38481178bc9d1546e50d5338261e5a53",
               "id": "char-count-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type how many characters the tree has, not counting spaces or newlines, as a number.",
               "weight": 40
             }
           ],
@@ -949,10 +969,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 25",
               "expectedHash": "072c0fd5fd951c9bcc2cbbb21684b43a38481178bc9d1546e50d5338261e5a53",
               "id": "char-count-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type how many characters the tree has, not counting spaces or newlines, as a number.",
               "weight": 40
             }
           ],
@@ -1007,10 +1029,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 25",
               "expectedHash": "3b32e3382148b0c900126608ea21d1d551135fceb6a6a1f3f4435d0ac8eabfed",
               "id": "char-count-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type how many characters the tree has, not counting spaces or newlines, as a number.",
               "weight": 40
             }
           ],
@@ -1112,10 +1136,12 @@
               "weight": 60
             },
             {
+              "example": "Example: dasher dancer prancer",
               "expectedHash": "ff1b8eb5d523651db76c9f941d949314907048599010d3fb052dfaa7c81706a1",
               "id": "reindeer-order-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type the reindeer names you found, in order, lowercase, separated by spaces.",
               "weight": 40
             }
           ],
@@ -1182,10 +1208,12 @@
               "weight": 60
             },
             {
+              "example": "Example: dasher dancer prancer",
               "expectedHash": "498119d8b86230b1a3bb77c0288bd40ba71d8defeb5b62110951d9bd64359db1",
               "id": "reindeer-order-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type the reindeer names you found, in order, lowercase, separated by spaces.",
               "weight": 40
             }
           ],
@@ -1252,10 +1280,12 @@
               "weight": 60
             },
             {
+              "example": "Example: dasher dancer prancer",
               "expectedHash": "b5b1a2f6fea836914d742e6b162fe1d2bc38d1fe14779579435d50bfa1aa6dc4",
               "id": "reindeer-order-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type the reindeer names you found, in order, lowercase, separated by spaces.",
               "weight": 40
             }
           ],
@@ -1376,10 +1406,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 3,5,SE",
               "expectedHash": "e5cbded8a843ae4e8a1827283e726d7b1a3aa1d29e1c1bb07eadfc26fd84773d",
               "id": "big-grid-flag",
               "kind": "flag",
               "normalise": "lower",
+              "prompt": "Type the row, column and direction, separated by commas.",
               "weight": 40
             }
           ],
@@ -1466,10 +1498,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 3,5,SE",
               "expectedHash": "9f7829551627e35f1e1ad4771cfab2140b789400b2cc8b98cfceca0f7c053c27",
               "id": "big-grid-flag",
               "kind": "flag",
               "normalise": "lower",
+              "prompt": "Type the row, column and direction, separated by commas.",
               "weight": 40
             }
           ],
@@ -1556,10 +1590,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 3,5,SE",
               "expectedHash": "adda509d63629fac8d0fae66d8abb1c1083a962db97876acc3a697281bacab09",
               "id": "big-grid-flag",
               "kind": "flag",
               "normalise": "lower",
+              "prompt": "Type the row, column and direction, separated by commas.",
               "weight": 40
             }
           ],
@@ -1569,7 +1605,7 @@
     },
     {
       "basePoints": 100,
-      "brief": "Write `decrypt_vigenere(text, key)`. A Vigen\u00e8re cipher shifts each letter by a different amount, cycling through the letters of `key` (A=0, B=1, ... Z=25), skipping the key forward only on letters - spaces and punctuation pass through unchanged and don't consume a key letter. Keep the original case. Run it on `CIPHERTEXT` with `KEY` and submit the hidden code word.",
+      "brief": "Write `decrypt_vigenere(text, key)`. A Vigen\u00e8re cipher shifts each letter by a different amount, cycling through the letters of `key` (A=0, B=1, ... Z=25), skipping the key forward only on letters - spaces and punctuation pass through unchanged and don't consume a key letter. Keep the original case. Run it on `CIPHERTEXT` with `KEY` and submit the one code word the message tells you (not the whole sentence).",
       "checkpointMeta": [
         {
           "id": "decrypt-vigenere-tests",
@@ -1648,10 +1684,12 @@
               "weight": 60
             },
             {
-              "expectedHash": "3b8194866fb3af91a738ea3d7fdbf32fd3b42a040364053e2b46ee3f5776914c",
+              "example": "Example: if the message says 'the code word is holly, guard it', type: holly",
+              "expectedHash": "4439d8831158c3113bc4357de69a977e27458782bdf9472fe7d1c8c5184d648c",
               "id": "code-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the code word the message mentions, nothing else.",
               "weight": 40
             }
           ],
@@ -1706,10 +1744,12 @@
               "weight": 60
             },
             {
-              "expectedHash": "65596ce4c063faec922fe4ae86bdd754ab117a7c5ac4f7e9ce35a0535c625535",
+              "example": "Example: if the message says 'the code word is holly, guard it', type: holly",
+              "expectedHash": "404f74d882c507906c62e7bc5bcf90418fc6625714df61a1df84ad88eb92a37a",
               "id": "code-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the code word the message mentions, nothing else.",
               "weight": 40
             }
           ],
@@ -1764,10 +1804,12 @@
               "weight": 60
             },
             {
-              "expectedHash": "c460e8ea5b702cf3a92328f84059cae65b41772f66a27e4dfc57737ffe23ac4c",
+              "example": "Example: if the message says 'the code word is holly, guard it', type: holly",
+              "expectedHash": "fb3cefaa66cc0445288c204180e6a36b0040f8114a3fbe4ed919894658afeb69",
               "id": "code-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the code word the message mentions, nothing else.",
               "weight": 40
             }
           ],
@@ -1893,10 +1935,12 @@
               "weight": 60
             },
             {
+              "example": "Example: ARCTIC:812:4",
               "expectedHash": "6c42e45620a225df154956f6e0d523286fea7e2becef68bbadef4cc4e25b3469",
               "id": "log-summary-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type REGION:MAXSPEED:BADLINES with colons and no spaces. Keep the region in CAPITALS as in the log.",
               "weight": 40
             }
           ],
@@ -1983,10 +2027,12 @@
               "weight": 60
             },
             {
+              "example": "Example: ARCTIC:812:4",
               "expectedHash": "700ce33499cf146d0ea0c65661b78482bbf65427fdb132949bea4b5dcba5760b",
               "id": "log-summary-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type REGION:MAXSPEED:BADLINES with colons and no spaces. Keep the region in CAPITALS as in the log.",
               "weight": 40
             }
           ],
@@ -2073,10 +2119,12 @@
               "weight": 60
             },
             {
+              "example": "Example: ARCTIC:812:4",
               "expectedHash": "d36e9c9dbe4e8f26c402e13aca7ae9ff96b59edc02e668f1521e82aa6315d1bd",
               "id": "log-summary-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type REGION:MAXSPEED:BADLINES with colons and no spaces. Keep the region in CAPITALS as in the log.",
               "weight": 40
             }
           ],
@@ -2161,10 +2209,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 5:XMAS-1234-AB-7",
               "expectedHash": "aaf6dc15c6214d465890b90108a37a960b0b7e8a2ead5710e9cdf6e4fae662f9",
               "id": "batch-summary-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type the number of valid codes, a colon, then the first valid code exactly as it appears (capitals and hyphens included).",
               "weight": 40
             }
           ],
@@ -2215,10 +2265,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 5:XMAS-1234-AB-7",
               "expectedHash": "290def104cfe5a41137215068ee8587fb4f5709fe3506ca765b1895ebe2f6d3b",
               "id": "batch-summary-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type the number of valid codes, a colon, then the first valid code exactly as it appears (capitals and hyphens included).",
               "weight": 40
             }
           ],
@@ -2269,10 +2321,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 5:XMAS-1234-AB-7",
               "expectedHash": "48fef290bcd47b8cc5374ddd0af7f6b4c77610bd3f11b3a2c2e8f939b46231e1",
               "id": "batch-summary-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type the number of valid codes, a colon, then the first valid code exactly as it appears (capitals and hyphens included).",
               "weight": 40
             }
           ],
@@ -2361,10 +2415,12 @@
               "weight": 60
             },
             {
+              "example": "Example: meet me at the north pole",
               "expectedHash": "001b56635b554ab18d88b5fb06af753b3b5d47157f481b1cfbfa231791018c3e",
               "id": "plaintext-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type the decrypted message (the whole plaintext).",
               "weight": 40
             }
           ],
@@ -2419,10 +2475,12 @@
               "weight": 60
             },
             {
+              "example": "Example: meet me at the north pole",
               "expectedHash": "2e80dd9aa80256a462ec85db7ec93f5bdeb4c5da102a4132d076974d3668929e",
               "id": "plaintext-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type the decrypted message (the whole plaintext).",
               "weight": 40
             }
           ],
@@ -2477,10 +2535,12 @@
               "weight": 60
             },
             {
+              "example": "Example: meet me at the north pole",
               "expectedHash": "0c4bada44001f318a38a8f101c046136c5a4cf11cf5350a3389b0ffe13e32407",
               "id": "plaintext-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type the decrypted message (the whole plaintext).",
               "weight": 40
             }
           ],
@@ -2582,10 +2642,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 42",
               "expectedHash": "76a19498dfa5da3fc7d04f176167b99c74b83f6dde5a803c432a7beccf2e603a",
               "id": "full-map-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the number of steps as a number.",
               "weight": 40
             }
           ],
@@ -2653,10 +2715,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 42",
               "expectedHash": "76a19498dfa5da3fc7d04f176167b99c74b83f6dde5a803c432a7beccf2e603a",
               "id": "full-map-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the number of steps as a number.",
               "weight": 40
             }
           ],
@@ -2724,10 +2788,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 42",
               "expectedHash": "76a19498dfa5da3fc7d04f176167b99c74b83f6dde5a803c432a7beccf2e603a",
               "id": "full-map-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the number of steps as a number.",
               "weight": 40
             }
           ],
@@ -2926,10 +2992,12 @@
               "weight": 30
             },
             {
+              "example": "Example: 3:2-0-1",
               "expectedHash": "8fae98c1d1e64836adbd231f85f40b10edb34937c74a4d6eedd49fbc124a810d",
               "id": "golden-ticket-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type depth:path with a colon, and hyphens between the path numbers, no spaces.",
               "weight": 40
             }
           ],
@@ -3090,10 +3158,12 @@
               "weight": 30
             },
             {
+              "example": "Example: 3:2-0-1",
               "expectedHash": "88a727560a5542f04e35407ab8a7a25b2196991b84855a41cafceac314635042",
               "id": "golden-ticket-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type depth:path with a colon, and hyphens between the path numbers, no spaces.",
               "weight": 40
             }
           ],
@@ -3254,10 +3324,12 @@
               "weight": 30
             },
             {
+              "example": "Example: 3:2-0-1",
               "expectedHash": "8b5b3aee5ad9700899012ffbdbf18349d1dba6d399b4bcbdadc3b072f9a54275",
               "id": "golden-ticket-flag",
               "kind": "flag",
               "normalise": "trim",
+              "prompt": "Type depth:path with a colon, and hyphens between the path numbers, no spaces.",
               "weight": 40
             }
           ],
@@ -3267,7 +3339,7 @@
     },
     {
       "basePoints": 100,
-      "brief": "The stub already gives you two working functions: `letter_frequencies(text)`, which counts how often each letter appears, and `apply_key(text, key_map)`, which swaps letters according to a `{cipher_letter: plain_letter}` dictionary you build. In English text, `e` and `t` are usually the most common letters, and `the`, `and`, `to` are usually the most common short words. Use `letter_frequencies` on `CIPHERTEXT` to find the most frequent cipher letters, guess what they stand for, build up `KEY_MAP` a few letters at a time with `apply_key`, and read the message as it clears up. Submit the secret word.",
+      "brief": "The stub already gives you two working functions: `letter_frequencies(text)`, which counts how often each letter appears, and `apply_key(text, key_map)`, which swaps letters according to a `{cipher_letter: plain_letter}` dictionary you build. In English text, `e` and `t` are usually the most common letters, and `the`, `and`, `to` are usually the most common short words. Use `letter_frequencies` on `CIPHERTEXT` to find the most frequent cipher letters, guess what they stand for, build up `KEY_MAP` a few letters at a time with `apply_key`, and read the message as it clears up. The decrypted text ends with a sentence about the secret; submit the last word of that sentence.",
       "checkpointMeta": [
         {
           "id": "secret-word-flag",
@@ -3296,10 +3368,12 @@
         {
           "checkpoints": [
             {
+              "example": "Example: tinsel",
               "expectedHash": "293e7c604a863c39e2a483dd0e493aff71602439f9e2392145f176a2cd32997e",
               "id": "secret-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the last word of the finished secret message, nothing else.",
               "weight": 100
             }
           ],
@@ -3308,10 +3382,12 @@
         {
           "checkpoints": [
             {
+              "example": "Example: tinsel",
               "expectedHash": "0640eed5975e9a42368d63b0b418796eb314fa59e061372b66e99c5beca649af",
               "id": "secret-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the last word of the finished secret message, nothing else.",
               "weight": 100
             }
           ],
@@ -3320,10 +3396,12 @@
         {
           "checkpoints": [
             {
+              "example": "Example: tinsel",
               "expectedHash": "cef26aa38df90c54e04ca65c1f8bada1cfde9b2424e6f40019deb34613155e2d",
               "id": "secret-word-flag",
               "kind": "flag",
               "normalise": "words",
+              "prompt": "Type just the last word of the finished secret message, nothing else.",
               "weight": 100
             }
           ],
@@ -3471,10 +3549,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 180",
               "expectedHash": "61f4fd7477cc97b41ea5ce74975d7b61d66cb9d0b516368d41e6fafc5e6e2364",
               "id": "sleigh-total-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the best total value as a number.",
               "weight": 40
             }
           ],
@@ -3589,10 +3669,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 180",
               "expectedHash": "6263d92ed51d2be43acf0d02df163ac8f91c82253fbf14e249553cc3af50401b",
               "id": "sleigh-total-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the best total value as a number.",
               "weight": 40
             }
           ],
@@ -3707,10 +3789,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 180",
               "expectedHash": "007a444fc39156fe7574ef1dce98e1585dc870e07e53d7b39294a8af7f2dd776",
               "id": "sleigh-total-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the best total value as a number.",
               "weight": 40
             }
           ],
@@ -3831,10 +3915,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 96",
               "expectedHash": "f279a946ca4858479f11ef58c6452b236b7091d97bebbefefc53d957673546b5",
               "id": "shift-total-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the total as a number.",
               "weight": 40
             }
           ],
@@ -3921,10 +4007,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 96",
               "expectedHash": "a7aa7f8fd75d607b0b283d843744b189dac4fb3bcc4bb68208d81a4725d855d2",
               "id": "shift-total-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the total as a number.",
               "weight": 40
             }
           ],
@@ -4011,10 +4099,12 @@
               "weight": 60
             },
             {
+              "example": "Example: 96",
               "expectedHash": "97cca33376e8adebb1a22ebf1a8221b6ee0870e4a0af358cc0fa3d40e49dbd2b",
               "id": "shift-total-flag",
               "kind": "flag",
               "normalise": "digits",
+              "prompt": "Type the total as a number.",
               "weight": 40
             }
           ],

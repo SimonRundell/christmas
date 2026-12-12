@@ -168,6 +168,8 @@ def build_flag_checkpoint(checkpoint, data, salt):
     checkpoint_out = {
         "id": checkpoint["id"],
         "kind": "flag",
+        "prompt": checkpoint.get("prompt", ""),
+        "example": checkpoint.get("example", ""),
         "weight": checkpoint["weight"],
         "normalise": checkpoint["normalise"],
         "expectedHash": expected_hash,

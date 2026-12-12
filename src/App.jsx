@@ -10,7 +10,7 @@ import Start from './pages/Start'
 import Verify from './pages/Verify'
 import { useProgress } from './state/ProgressContext'
 
-// Code-split: the CodeMirror editor and the Pyodide worker are only
+// Code-split: the Monaco editor and the Pyodide worker are only
 // needed on this one route (DESIGN.md 10, performance).
 const Challenge = lazy(() => import('./pages/Challenge'))
 

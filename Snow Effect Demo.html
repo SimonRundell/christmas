@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Snow Effect Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  button, select, input[type="range"] { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#dcebf5;
+    --bg-2:#cfe2ef;
+    --ink:#122334;
+    --muted:#476175;
+    --panel:#ffffff;
+    --panel-2:#eef5fa;
+    --line:#b9d0df;
+    --accent:#b4232f;
+    --accent-ink:#ffffff;
+    --code-bg:#0f2233;
+    --code-ink:#dceefb;
+    --code-dim:#8fb3cc;
+    --shadow:0 18px 40px rgba(18,45,66,.16);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1a28;
+      --bg-2:#0e2234;
+      --ink:#eef6fc;
+      --muted:#a9c2d4;
+      --panel:#132a3e;
+      --panel-2:#0f2436;
+      --line:#27455c;
+      --accent:#e14b57;
+      --code-bg:#081521;
+      --code-ink:#dceefb;
+      --shadow:0 18px 40px rgba(0,0,0,.38);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(2px 2px at 24px 36px, rgba(255,255,255,.75) 100%, transparent),
+      radial-gradient(1.5px 1.5px at 120px 90px, rgba(255,255,255,.55) 100%, transparent),
+      radial-gradient(2px 2px at 210px 28px, rgba(255,255,255,.6) 100%, transparent),
+      linear-gradient(180deg,var(--bg),var(--bg-2));
+    background-size:260px 180px,260px 180px,260px 180px,100% 100%;
+    line-height:1.55;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 72px}
+  h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.02;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(2.6rem,7vw,4.9rem);font-weight:800;max-width:11ch}
+  h1 .snow-word{color:var(--accent)}
+  h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800}
+  h3{font-size:1.15rem;font-weight:700}
+  p{margin:0}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:58ch;margin-top:16px}
+  .lede strong{color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:18px 0 44px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{
+    appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);
+    font:600 .95rem "Public Sans",sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;
+    min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  }
+  .btn.secondary{background:transparent;color:var(--ink)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .hero-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- demo cards (the actual technique) ---------- */
+  .card{
+    position:relative;overflow:hidden;border-radius:16px;color:#fff;
+    box-shadow:var(--shadow);isolation:isolate;
+  }
+  .card .card-body{position:relative;z-index:1;padding:76px 26px 26px}
+  .card .tag{
+    display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:4px 10px;border-radius:999px;margin-bottom:12px;
+  }
+  .card h3{font-size:1.65rem;color:#fff;margin-bottom:8px}
+  .card p{color:rgba(255,255,255,.88);font-size:.97rem;max-width:38ch}
+  .card .card-foot{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .card .price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem}
+  .card .cta{
+    background:#fff;color:#17344a;border:0;border-radius:999px;padding:9px 16px;
+    font:700 .9rem "Public Sans",sans-serif;cursor:pointer;min-height:40px;
+  }
+
+  /* 1 — SVG snow cap */
+  .snow-cap::before{
+    content:"";position:absolute;top:0;left:0;width:100%;
+    height:var(--snow-depth,55px);z-index:2;pointer-events:none;background:#fff;
+    -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'><path d='M0,0 L1000,0 L1000,18 Q880,48 760,26 Q640,52 520,28 Q400,50 280,26 Q160,48 60,24 Q25,32 0,20 Z' fill='black'/></svg>");
+    mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'><path d='M0,0 L1000,0 L1000,18 Q880,48 760,26 Q640,52 520,28 Q400,50 280,26 Q160,48 60,24 Q25,32 0,20 Z' fill='black'/></svg>");
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  }
+  /* 1b — circles snow cap */
+  .snow-circles::before{
+    content:"";position:absolute;top:0;left:-5%;width:110%;height:52px;z-index:2;pointer-events:none;
+    background:
+      radial-gradient(circle 30px at 8% 16px, #fff 98%, transparent),
+      radial-gradient(circle 38px at 28% 10px, #fff 98%, transparent),
+      radial-gradient(circle 28px at 48% 18px, #fff 98%, transparent),
+      radial-gradient(circle 36px at 68% 12px, #fff 98%, transparent),
+      radial-gradient(circle 30px at 88% 16px, #fff 98%, transparent),
+      linear-gradient(to bottom, #fff 22px, transparent 22px);
+  }
+  /* 2 — falling snow */
+  .snow-falling::after{
+    content:"";position:absolute;top:0;left:0;width:100%;height:120px;z-index:3;pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 20px 20px, #fff 100%, transparent),
+      radial-gradient(3px 3px at 70px 50px, #fff 100%, transparent),
+      radial-gradient(2px 2px at 120px 10px, #fff 100%, transparent),
+      radial-gradient(3px 3px at 170px 70px, #fff 100%, transparent);
+    background-size:200px 100px;
+    -webkit-mask-image:linear-gradient(to bottom, black 60%, transparent);
+    mask-image:linear-gradient(to bottom, black 60%, transparent);
+    animation:snowfall var(--snow-speed,6s) linear infinite;
+  }
+  @keyframes snowfall{
+    from{background-position:0 0,0 0,0 0,0 0}
+    to{background-position:10px 100px,-10px 100px,15px 100px,-5px 100px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .snow-falling::after{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  .card-red{background:linear-gradient(150deg,#c62f3b,#8f1d28)}
+  .card-pine{background:linear-gradient(150deg,#1d6b52,#123f31)}
+  .card-navy{background:linear-gradient(150deg,#23507c,#142f4d)}
+  .card-plum{background:linear-gradient(150deg,#6b3a7d,#452457)}
+  .card-teal{background:linear-gradient(150deg,#14707e,#0c4752)}
+
+  .hero-card{transform:rotate(-1.2deg)}
+  .hero-card .card-body{padding-top:92px;padding-bottom:32px}
+  .hero-card h3{font-size:2rem}
+
+  /* ---------- sections ---------- */
+  section{padding:38px 0;border-top:1px solid var(--line)}
+  .section-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:8px}
+  .num{
+    flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;
+    box-shadow:0 6px 0 rgba(0,0,0,.18);
+  }
+  .section-sub{color:var(--muted);max-width:64ch;margin:10px 0 24px}
+  .section-sub code, .tips code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--panel-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .preview-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+
+  /* controls */
+  .controls{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;margin-top:16px;display:grid;gap:14px;
+  }
+  .control-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px}
+  .control-row label{font-weight:600;font-size:.95rem}
+  .control-row output{font-family:"IBM Plex Mono",monospace;font-size:.9rem;color:var(--muted)}
+  .control-row input[type="range"]{grid-column:1/-1;width:100%;accent-color:var(--accent);height:36px;margin:0}
+  .hint{font-size:.88rem;color:var(--muted)}
+
+  /* code */
+  .codebox{background:var(--code-bg);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .codebox-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 10px 10px 18px;border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .codebox-head span{color:var(--code-dim);font:500 .82rem "IBM Plex Mono",monospace}
+  .copy-btn{
+    appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;
+    font:600 .85rem "Public Sans",sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:38px;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.16)}
+  pre{
+    margin:0;padding:18px;color:var(--code-ink);
+    font:400 .82rem/1.65 "IBM Plex Mono",ui-monospace,monospace;
+    white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+  }
+
+  /* playground */
+  .playground{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .swatch{
+    width:44px;height:44px;border-radius:12px;border:3px solid transparent;cursor:pointer;padding:0;
+  }
+  .swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+  .toggle-row{display:flex;flex-wrap:wrap;gap:10px}
+  .toggle{
+    appearance:none;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);
+    font:600 .92rem "Public Sans",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;
+  }
+  .toggle[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* tips */
+  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .tip{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .tip .tip-icon{font-size:1.4rem;line-height:1;margin-bottom:10px}
+  .tip p{color:var(--muted);font-size:.94rem;margin-top:6px}
+  footer{padding:28px 0 8px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:28px}
+    .split{grid-template-columns:1fr}
+    .tips{grid-template-columns:1fr}
+    .hero-card{transform:none}
+    .wrap{padding:20px 16px 60px}
+    .playground{padding:18px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <h1>Put <span class="snow-word">snow</span> on your cards.</h1>
+      <p class="lede">Two small CSS tricks, no images and no JavaScript needed on your site: a <strong>static snow cap</strong> that sits in drifts along the top edge, and <strong>falling snow</strong> that drifts down over it. Try them live below, then copy the CSS.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#playground">Try the playground</a>
+        <a class="btn secondary" href="#cap">Start with the snow cap</a>
+      </div>
+      <p class="hero-note">This card uses both effects together — exactly as your visitors would see it.</p>
+    </div>
+
+    <article class="card card-red snow-cap snow-falling hero-card" aria-label="Example card with snow cap and falling snow">
+      <div class="card-body">
+        <span class="tag">Winter collection</span>
+        <h3>Merry &amp; bright</h3>
+        <p>A snow cap in drifts along the top, with flakes falling gently over it — and the text and button stay fully clickable underneath.</p>
+        <div class="card-foot">
+          <span class="price">From £24</span>
+          <button class="cta" type="button" data-demo-btn>Shop the collection</button>
+        </div>
+      </div>
+    </article>
+  </header>
+
+  <!-- 1. SNOW CAP -->
+  <section id="cap">
+    <div class="section-head">
+      <div class="num" aria-hidden="true">1</div>
+      <h2>The snow cap</h2>
+    </div>
+    <p class="section-sub">Static, and best for most sites. A white block sits across the top of the card in <code>::before</code>, and an SVG mask cuts its bottom edge into drifts. Change the <code>height</code> to make the snow deeper — drag the slider and watch the code update.</p>
+
+    <div class="split">
+      <div>
+        <p class="preview-label">Live preview</p>
+        <article class="card card-pine snow-cap" id="capCard">
+          <div class="card-body">
+            <span class="tag">Event</span>
+            <h3>Winter market</h3>
+            <p>Saturday 12 December, 10am–4pm. Stalls, carols and hot chocolate in the main hall.</p>
+            <div class="card-foot">
+              <span class="price">Free entry</span>
+              <button class="cta" type="button" data-demo-btn>Book a stall</button>
+            </div>
+          </div>
+        </article>
+        <div class="controls">
+          <div class="control-row">
+            <label for="depthRange">Snow depth</label>
+            <output id="depthOut" for="depthRange">55px</output>
+            <input type="range" id="depthRange" min="24" max="90" step="1" value="55">
+          </div>
+          <p class="hint">Deeper snow covers more of the card, so give your card content enough top padding to clear it.</p>
+        </div>
+      </div>
+
+      <div class="codebox">
+        <div class="codebox-head"><span>snow-cap.css</span><button class="copy-btn" type="button" data-copy="capCode">Copy CSS</button></div>
+        <pre id="capCode">.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: <span id="depthInCode">55px</span>;
+  z-index: 2;
+  pointer-events: none;
+  background: #fff;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'&gt;&lt;path d='M0,0 L1000,0 L1000,18 Q880,48 760,26 Q640,52 520,28 Q400,50 280,26 Q160,48 60,24 Q25,32 0,20 Z' fill='black'/&gt;&lt;/svg&gt;");
+  mask-image: url("data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'&gt;&lt;path d='M0,0 L1000,0 L1000,18 Q880,48 760,26 Q640,52 520,28 Q400,50 280,26 Q160,48 60,24 Q25,32 0,20 Z' fill='black'/&gt;&lt;/svg&gt;");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}</pre>
+      </div>
+    </div>
+
+    <!-- 1b circles -->
+    <h3 style="margin:36px 0 8px">Quick version, no SVG</h3>
+    <p class="section-sub">Fake the drifts with overlapping circles instead. Simpler to read, slightly less smooth — handy for a quick seasonal touch. One tweak from the original guide: the solid white layer is limited to the top 22px and the circles sit higher, otherwise it fills the whole strip and hides the scalloped edge.</p>
+    <div class="split">
+      <div>
+        <p class="preview-label">Live preview</p>
+        <article class="card card-navy snow-circles">
+          <div class="card-body">
+            <span class="tag">Greeting</span>
+            <h3>Season&rsquo;s greetings</h3>
+            <p>Same idea, built from five radial gradients over a white top strip. No mask, no SVG.</p>
+            <div class="card-foot">
+              <span class="price">With thanks</span>
+              <button class="cta" type="button" data-demo-btn>Send a card</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="codebox">
+        <div class="codebox-head"><span>snow-cap-circles.css</span><button class="copy-btn" type="button" data-copy="circlesCode">Copy CSS</button></div>
+        <pre id="circlesCode">.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5%;
+  width: 110%;
+  height: 52px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 30px at 8% 16px, #fff 98%, transparent),
+    radial-gradient(circle 38px at 28% 10px, #fff 98%, transparent),
+    radial-gradient(circle 28px at 48% 18px, #fff 98%, transparent),
+    radial-gradient(circle 36px at 68% 12px, #fff 98%, transparent),
+    radial-gradient(circle 30px at 88% 16px, #fff 98%, transparent),
+    linear-gradient(to bottom, #fff 22px, transparent 22px);
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FALLING SNOW -->
+  <section id="falling">
+    <div class="section-head">
+      <div class="num" aria-hidden="true">2</div>
+      <h2>Falling snow, just on the top</h2>
+    </div>
+    <p class="section-sub">Four tiny radial gradients make the flakes in <code>::after</code>. Animating <code>background-position</code> drops them 100px, then the pattern repeats. A fade mask softens the bottom edge so flakes melt away instead of stopping abruptly. It only covers the top 120px, so the rest of the card stays calm and readable.</p>
+
+    <div class="split">
+      <div>
+        <p class="preview-label">Live preview — cap + falling snow</p>
+        <article class="card card-plum snow-cap snow-falling" id="fallingCard">
+          <div class="card-body">
+            <span class="tag">Offer</span>
+            <h3>Twelve days of treats</h3>
+            <p>A different small offer every day until Christmas Eve. Flakes fall over the cap, never over the whole card.</p>
+            <div class="card-foot">
+              <span class="price">Day 4 today</span>
+              <button class="cta" type="button" data-demo-btn>See today&rsquo;s treat</button>
+            </div>
+          </div>
+        </article>
+        <div class="controls">
+          <div class="control-row">
+            <label for="speedRange">Fall speed</label>
+            <output id="speedOut" for="speedRange">6s loop</output>
+            <input type="range" id="speedRange" min="3" max="12" step="0.5" value="6">
+          </div>
+          <p class="hint">Slower is calmer. 6 seconds is a gentle default; under 4 starts to feel like a blizzard. Visitors who prefer reduced motion get still snow automatically on this page.</p>
+        </div>
+      </div>
+
+      <div class="codebox">
+        <div class="codebox-head"><span>falling-snow.css</span><button class="copy-btn" type="button" data-copy="fallingCode">Copy CSS</button></div>
+        <pre id="fallingCode">.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 3;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 20px, #fff 100%, transparent),
+    radial-gradient(3px 3px at 70px 50px, #fff 100%, transparent),
+    radial-gradient(2px 2px at 120px 10px, #fff 100%, transparent),
+    radial-gradient(3px 3px at 170px 70px, #fff 100%, transparent);
+  background-size: 200px 100px;
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+  animation: snowfall <span id="speedInCode">6s</span> linear infinite;
+}
+
+@keyframes snowfall {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 10px 100px, -10px 100px, 15px 100px, -5px 100px; }
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYGROUND -->
+  <section id="playground">
+    <div class="section-head">
+      <div class="num" aria-hidden="true">3</div>
+      <h2>Playground — build your version</h2>
+    </div>
+    <p class="section-sub">Pick a card colour, switch each effect on or off, and tune the depth and speed. The CSS underneath updates as you go — copy it straight into your stylesheet.</p>
+
+    <div class="playground">
+      <div class="split">
+        <div>
+          <article class="card card-red snow-cap snow-falling" id="playCard">
+            <div class="card-body">
+              <span class="tag">Your card</span>
+              <h3 id="playTitle">Winter collection</h3>
+              <p id="playText">This is how your card will look. Try a darker colour if the snow needs more contrast.</p>
+              <div class="card-foot">
+                <span class="price">From £24</span>
+                <button class="cta" type="button" data-demo-btn>Find out more</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="controls">
+            <div>
+              <label style="font-weight:600;font-size:.95rem;display:block;margin-bottom:8px">Card colour</label>
+              <div class="swatches" role="group" aria-label="Card colour">
+                <button class="swatch" type="button" data-colour="card-red" data-hex="#b4232f" aria-pressed="true" aria-label="Cranberry red" style="background:#b4232f"></button>
+                <button class="swatch" type="button" data-colour="card-pine" data-hex="#175c44" aria-pressed="false" aria-label="Pine green" style="background:#175c44"></button>
+                <button class="swatch" type="button" data-colour="card-navy" data-hex="#1d4066" aria-pressed="false" aria-label="Midnight navy" style="background:#1d4066"></button>
+                <button class="swatch" type="button" data-colour="card-plum" data-hex="#57316b" aria-pressed="false" aria-label="Plum" style="background:#57316b"></button>
+                <button class="swatch" type="button" data-colour="card-teal" data-hex="#105a66" aria-pressed="false" aria-label="Teal" style="background:#105a66"></button>
+              </div>
+            </div>
+            <div>
+              <label style="font-weight:600;font-size:.95rem;display:block;margin-bottom:8px">Effects</label>
+              <div class="toggle-row">
+                <button class="toggle" type="button" id="toggleCap" aria-pressed="true">Snow cap</button>
+                <button class="toggle" type="button" id="toggleFalling" aria-pressed="true">Falling snow</button>
+              </div>
+            </div>
+            <div class="control-row">
+              <label for="playDepth">Snow depth</label>
+              <output id="playDepthOut" for="playDepth">55px</output>
+              <input type="range" id="playDepth" min="24" max="90" step="1" value="55">
+            </div>
+            <div class="control-row">
+              <label for="playSpeed">Fall speed</label>
+              <output id="playSpeedOut" for="playSpeed">6s loop</output>
+              <input type="range" id="playSpeed" min="3" max="12" step="0.5" value="6">
+            </div>
+          </div>
+        </div>
+
+        <div class="codebox">
+          <div class="codebox-head"><span>your-snow.css</span><button class="copy-btn" type="button" data-copy="playCode">Copy CSS</button></div>
+          <pre id="playCode"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <h2>Three things that make it work</h2>
+    <div class="tips">
+      <div class="tip">
+        <div class="tip-icon" aria-hidden="true">✂️</div>
+        <h3>Keep <code>overflow: hidden</code></h3>
+        <p>On the card itself. It clips the snow to the rounded corners — without it, the cap spills over the edges.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon" aria-hidden="true">🖱️</div>
+        <h3><code>pointer-events: none</code></h3>
+        <p>On both snow layers, so the snow never blocks a click. Every button on this page works through the snow — try one.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon" aria-hidden="true">🧱</div>
+        <h3>Mind the stacking</h3>
+        <p>The cap sits at <code>z-index: 2</code> and falling snow at <code>3</code>. If your card content must sit above the snow, give it a higher <code>z-index</code> (and <code>position: relative</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Snow cap + falling snow, in pure CSS. Add it in December, take it off in January — your cards will keep the rest of their styling untouched.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* --- copy buttons --- */
+  function copyText(text, btn){
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = "Copied ✓";
+      setTimeout(function(){ btn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ btn.textContent = "Select & copy"; }
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      if (el) copyText(el.textContent.trim(), btn);
+    });
+  });
+
+  /* --- demo card buttons: prove clicks pass through the snow --- */
+  document.querySelectorAll("[data-demo-btn]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var old = btn.textContent;
+      btn.textContent = "Clicked through the snow ✓";
+      setTimeout(function(){ btn.textContent = old; }, 1600);
+    });
+  });
+
+  /* --- section 1: depth --- */
+  var depthRange = document.getElementById("depthRange");
+  var capCard = document.getElementById("capCard");
+  depthRange.addEventListener("input", function(){
+    capCard.style.setProperty("--snow-depth", depthRange.value + "px");
+    document.getElementById("depthOut").textContent = depthRange.value + "px";
+    document.getElementById("depthInCode").textContent = depthRange.value + "px";
+  });
+
+  /* --- section 2: speed --- */
+  var speedRange = document.getElementById("speedRange");
+  var fallingCard = document.getElementById("fallingCard");
+  function fmtSpeed(v){ return (parseFloat(v) % 1 === 0 ? parseInt(v,10) : v) + "s"; }
+  speedRange.addEventListener("input", function(){
+    fallingCard.style.setProperty("--snow-speed", fmtSpeed(speedRange.value));
+    document.getElementById("speedOut").textContent = fmtSpeed(speedRange.value) + " loop";
+    document.getElementById("speedInCode").textContent = fmtSpeed(speedRange.value);
+  });
+
+  /* --- playground --- */
+  var playCard = document.getElementById("playCard");
+  var playCode = document.getElementById("playCode");
+  var state = { colourClass:"card-red", hex:"#b4232f", cap:true, falling:true, depth:55, speed:6 };
+  var colourClasses = ["card-red","card-pine","card-navy","card-plum","card-teal"];
+
+  function renderPlayground(){
+    colourClasses.forEach(function(c){ playCard.classList.remove(c); });
+    playCard.classList.add(state.colourClass);
+    playCard.classList.toggle("snow-cap", state.cap);
+    playCard.classList.toggle("snow-falling", state.falling);
+    playCard.style.setProperty("--snow-depth", state.depth + "px");
+    playCard.style.setProperty("--snow-speed", fmtSpeed(state.speed));
+    document.getElementById("playDepthOut").textContent = state.depth + "px";
+    document.getElementById("playSpeedOut").textContent = fmtSpeed(state.speed) + " loop";
+
+    var css = ".card {\n  position: relative;\n  overflow: hidden;\n  border-radius: 16px;\n  background: " + state.hex + ";\n}\n";
+    if (state.cap) {
+      css += "\n.card::before {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: " + state.depth + "px;\n  z-index: 2;\n  pointer-events: none;\n  background: #fff;\n  -webkit-mask-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'><path d='M0,0 L1000,0 L1000,18 Q880,48 760,26 Q640,52 520,28 Q400,50 280,26 Q160,48 60,24 Q25,32 0,20 Z' fill='black'/></svg>\");\n  mask-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'><path d='M0,0 L1000,0 L1000,18 Q880,48 760,26 Q640,52 520,28 Q400,50 280,26 Q160,48 60,24 Q25,32 0,20 Z' fill='black'/></svg>\");\n  -webkit-mask-size: 100% 100%;\n  mask-size: 100% 100%;\n}\n";
+    }
+    if (state.falling) {
+      css += "\n.card::after {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 120px;\n  z-index: 3;\n  pointer-events: none;\n  background-image:\n    radial-gradient(2px 2px at 20px 20px, #fff 100%, transparent),\n    radial-gradient(3px 3px at 70px 50px, #fff 100%, transparent),\n    radial-gradient(2px 2px at 120px 10px, #fff 100%, transparent),\n    radial-gradient(3px 3px at 170px 70px, #fff 100%, transparent);\n  background-size: 200px 100px;\n  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);\n  mask-image: linear-gradient(to bottom, black 60%, transparent);\n  animation: snowfall " + fmtSpeed(state.speed) + " linear infinite;\n}\n\n@keyframes snowfall {\n  from { background-position: 0 0, 0 0, 0 0, 0 0; }\n  to { background-position: 10px 100px, -10px 100px, 15px 100px, -5px 100px; }\n}\n";
+    }
+    if (!state.cap && !state.falling) {
+      css += "\n/* Both effects are off — switch one on above. */\n";
+    }
+    playCode.textContent = css.trim();
+  }
+
+  document.querySelectorAll(".swatch").forEach(function(sw){
+    sw.addEventListener("click", function(){
+      document.querySelectorAll(".swatch").forEach(function(s){ s.setAttribute("aria-pressed","false"); });
+      sw.setAttribute("aria-pressed","true");
+      state.colourClass = sw.getAttribute("data-colour");
+      state.hex = sw.getAttribute("data-hex");
+      renderPlayground();
+    });
+  });
+  var toggleCap = document.getElementById("toggleCap");
+  var toggleFalling = document.getElementById("toggleFalling");
+  toggleCap.addEventListener("click", function(){
+    state.cap = !state.cap;
+    toggleCap.setAttribute("aria-pressed", String(state.cap));
+    renderPlayground();
+  });
+  toggleFalling.addEventListener("click", function(){
+    state.falling = !state.falling;
+    toggleFalling.setAttribute("aria-pressed", String(state.falling));
+    renderPlayground();
+  });
+  document.getElementById("playDepth").addEventListener("input", function(e){
+    state.depth = e.target.value; renderPlayground();
+  });
+  document.getElementById("playSpeed").addEventListener("input", function(e){
+    state.speed = e.target.value; renderPlayground();
+  });
+
+  renderPlayground();
+})();
+</script>
+</body>
+</html>

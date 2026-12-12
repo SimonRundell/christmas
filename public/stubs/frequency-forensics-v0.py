@@ -16,7 +16,8 @@ Task:
    few pairs at a time, and check your progress with
    `apply_key(CIPHERTEXT, KEY_MAP)`. Letters you haven't mapped yet
    are left alone, so the message clears up gradually.
-4. Submit the secret word as your flag answer.
+4. The finished message ends with a sentence about the secret. Submit
+   the last word of that sentence as your answer.
 """
 
 CIPHERTEXT = 'Khe ormwthrz hyt neel mfllxlg nehxld tbhedfae crm tesemya dyjt lro yld esemj eac rl esemj thxck hyt neel ytwed kr tkyj aykem khyl ftfya kr heaz bykbh fz necrme khe nxg lxghk cxlyaaj ymmxset. Taedt yld axtkt yld mxnnrlt yld ayneat yme zxaed esemjoheme jrf arrw, yld khe ohrae zaybe tieaat rc zxle leedaet yld hrk brbry cmri dyol flkxa oeaa zytk ixdlxghk. Khe rsemmxde zyttormd crm khe trmkxlg axle xt zemiycmrtk.'

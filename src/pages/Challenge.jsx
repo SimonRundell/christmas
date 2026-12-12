@@ -1,8 +1,7 @@
-import { python } from '@codemirror/lang-python'
-import CodeMirror from '@uiw/react-codemirror'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { checkFlagCheckpoint, runTestsCheckpoint } from '../checking/checkpoints'
+import CodeEditor from '../components/CodeEditor'
 import { siteConfig } from '../config'
 import { getChallenge, getVariant } from '../data/challenges'
 import { getSharedRunner } from '../python/sharedRunner'
@@ -10,7 +9,7 @@ import { useProgress, useProgressDispatch } from '../state/ProgressContext'
 
 /**
  * Single challenge page: brief and checkpoints on the left, a
- * CodeMirror workbench and console on the right (DESIGN.md 4.4). The
+ * Monaco workbench and console on the right (DESIGN.md 4.4). The
  * first fully wired challenge (`caesar-card`) exercises both
  * checkpoint kinds end to end; later challenges reuse this page
  * unchanged once their content exists in challenges.generated.json.
@@ -164,7 +163,7 @@ export default function Challenge() {
       setFlagWrongCount(nextWrongCount)
       setCooldownUntil(Date.now() + cooldownMs)
       setNow(Date.now())
-      setFlagMessage({ ok: false, text: 'Not quite. Check your decrypted message and try again.' })
+      setFlagMessage({ ok: false, text: 'Not quite. Check you typed only what the instructions above ask for (no extra words), then try again.' })
     }
   }
 
@@ -235,7 +234,7 @@ export default function Challenge() {
                 <span className="visually-hidden">
                   {passedCheckpoints.includes(checkpoint.id) ? 'Complete. ' : 'Not yet complete. '}
                 </span>
-                {checkpoint.kind === 'tests' ? `Tests: ${checkpoint.functionName}` : 'Flag answer'} &mdash;{' '}
+                {checkpoint.kind === 'tests' ? `Tests: ${checkpoint.functionName}` : 'Submit your answer'} &mdash;{' '}
                 {checkpoint.weight} points
               </li>
             ))}
@@ -276,15 +275,14 @@ export default function Challenge() {
         <section className="panel challenge-workbench">
           <h2>Workbench</h2>
           <p className="field-hint">
-            Tab indents inside the editor. To move to the buttons below with the keyboard, press Escape first,
-            then Tab.
+            Tab indents inside the editor. To move to the buttons below with the keyboard, press Ctrl+M first
+            (Control and M together), then Tab.
           </p>
-          <CodeMirror
+          <CodeEditor
             value={code}
             height="320px"
-            extensions={[python()]}
             onChange={handleCodeChange}
-            className={progress.settings.highContrastEditor ? 'high-contrast-editor' : ''}
+            highContrast={progress.settings.highContrastEditor}
           />
           <div className="form-actions" style={{ marginTop: 'var(--space-3)' }}>
             <button type="button" className="button--primary" onClick={handleRun} disabled={running}>
@@ -349,10 +347,16 @@ export default function Challenge() {
           {flagCheckpoint && (
             <form onSubmit={handleSubmitFlag}>
               <div className="field">
-                <label htmlFor="flag-answer">Flag answer</label>
+                <label htmlFor="flag-answer">Your answer to submit</label>
+                <p id="flag-help" className="field-hint">
+                  {flagCheckpoint.prompt || 'Type the answer the brief asks for.'}
+                  {flagCheckpoint.example && <> {flagCheckpoint.example}</>}
+                </p>
                 <input
                   id="flag-answer"
                   type="text"
+                  aria-describedby="flag-help"
+                  autoComplete="off"
                   value={flagAnswer}
                   onChange={(event) => setFlagAnswer(event.target.value)}
                 />
